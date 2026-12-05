@@ -16,14 +16,14 @@ from src.pipeline import generate_taxonomy_from_reviews, run_pipeline
 
 st.set_page_config(page_title="Global VoC-to-PRD Copilot", layout="wide")
 
-# 注入极简 B2B SaaS 样式：收敛留白、移除冗余装饰，突出指标与图表层级
+# 注入极简 B2B SaaS 样式：使用半透明自适应色，兼容亮色与暗黑模式（Dark Mode）
 st.markdown(
     """
     <style>
     .block-container { padding-top: 2rem; padding-bottom: 2.5rem; }
     div[data-testid="stMetric"] {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background-color: rgba(128, 128, 128, 0.08);
+        border: 1px solid rgba(128, 128, 128, 0.22);
         padding: 14px 16px;
         border-radius: 8px;
     }
@@ -399,10 +399,14 @@ if ga.get("parse_or_api_error_count", 0) > 0:
     st.error(f"本批次有 {ga['parse_or_api_error_count']} 条评论因接口超时未能解析，详见「可信度审计」页签。")
 
 # ==================== 第一层：4 个核心业务与成本 KPI ====================
-total_checked = max(1, ov["sent_to_llm"])
-verified_rate = 100.0 if ga["blocked_hallucination_or_tag_count"] == 0 else round(
-    max(0, total_checked - ga["blocked_hallucination_or_tag_count"]) / total_checked * 100, 1
+verified_cards = (
+    sum(x["mention_count"] for x in report.get("track_a_agile_hotfix", []))
+    + sum(x["mention_count"] for x in report.get("track_b_hardware_prd", []))
+    + ov["noise_excluded_count"]
 )
+blocked_cards = ga["blocked_hallucination_or_tag_count"]
+total_cards = max(1, verified_cards + blocked_cards)
+verified_rate = 100.0 if blocked_cards == 0 else round(verified_cards / total_cards * 100, 1)
 fair_c = tm.get("commercial_fair_cost_cny", tm["total_cost_cny"])
 cost_per_1k = (fair_c / max(1, ov["total_reviews"])) * 1000
 
@@ -656,31 +660,68 @@ with tab_prd:
     )
 
 with tab_audit:
-    if rb:
-        st.markdown("**三级模型分诊流向**")
+    st.markdown("#### 1. 模型调度与耗时成本明细")
+    if rb and rb.get("single_model_direct", 0) > 0:
+        r1, r2, r3, r4 = st.columns(4)
+        r1.metric("0级 纯好评跳过", f"{rb.get('tier0_skipped_free', 0)} 条")
+        r2.metric("单模型直审处理", f"{rb.get('single_model_direct', 0)} 条")
+        r3.metric("总耗时 / 平均首字", f"{tm.get('wall_clock_sec', 0)}s / {tm.get('avg_ttft_sec', 0)}s")
+        r4.metric("实付 / 公允成本", f"¥{tm.get('total_cost_cny', 0):.3f} / ¥{fair_c:.3f}")
+    elif rb:
         r1, r2, r3, r4 = st.columns(4)
         r1.metric("0级 纯好评跳过", f"{rb.get('tier0_skipped_free', 0)} 条")
         r2.metric("1级 轻量模型结案", f"{rb.get('tier1_light_resolved', 0)} 条")
         r3.metric("1级 疑难转专家", f"{rb.get('tier1_escalated_to_tier2', 0)} 条")
         r4.metric("2级 旗舰直审", f"{rb.get('tier2_main_direct', 0)} 条")
+    else:
+        st.info("当前报告未包含分诊路由明细。")
 
-    col_l, col_r = st.columns(2)
-    with col_l:
-        st.markdown("**已剔除的非研发噪音评价（不计入分母）**")
-        noise_rows = [
+    st.markdown("#### 2. 防幻觉护栏拦截记录（文字骨架核验）")
+    blocked_list = ga.get("blocked_details", [])
+    if blocked_list:
+        blocked_df = pd.DataFrame([
             {
-                "ID": n["review_id"],
-                "星级": n.get("rating"),
-                "噪音类型": n["issues"][0]["tag_code"] if n.get("issues") else "",
-                "原文": n["issues"][0]["evidence_quote"][:100] if n.get("issues") else "",
+                "评论 ID": b.get("review_id", ""),
+                "拦截原因": b.get("reason", ""),
+                "问题标签": b.get("tag_code", ""),
+                "被拦截的伪造/越界引文": b.get("evidence_quote", "") or str(b.get("detail", "")),
             }
-            for n in ga.get("noise_excluded_details", [])
-        ]
-        st.dataframe(pd.DataFrame(noise_rows), width="stretch", hide_index=True) if noise_rows else st.info("无噪音评价。")
+            for b in blocked_list
+        ])
+        st.dataframe(blocked_df, width="stretch", hide_index=True)
+    else:
+        st.success("本批次所有 AI 引文均 100% 通过原文文字骨架核验，未出现编造或越界标签（拦截数为 0）。")
 
-    with col_r:
-        st.markdown("**被护栏拦截的 AI 编造引文 / 越界标签**")
-        st.json(ga["blocked_details"]) if ga["blocked_details"] else st.success("本批次未出现 AI 编造或越界标签（拦截数为 0）。")
+    parse_errs = ga.get("parse_error_details", [])
+    if parse_errs:
+        st.markdown("#### 3. 接口超时或解析异常记录（已触发优雅降级隔离）")
+        err_df = pd.DataFrame([
+            {"评论 ID": e.get("review_id", ""), "异常详情": e.get("detail", "")}
+            for e in parse_errs
+        ])
+        st.dataframe(err_df, width="stretch", hide_index=True)
+
+    st.markdown("#### 4. 已剔除的非研发噪音评价（不计入研发痛点分母）")
+    noise_label_map = {
+        "NOISE_Pure_Emotion": "纯情绪宣泄（无定位事实）",
+        "NOISE_Non_Product_Issue": "非产品/物流/路人误评",
+    }
+    noise_rows = [
+        {
+            "评论 ID": n["review_id"],
+            "星级": f"{n['rating']}★" if n.get("rating") is not None else "无星级",
+            "噪音归类": noise_label_map.get(
+                n["issues"][0]["tag_code"] if n.get("issues") else "",
+                n["issues"][0]["tag_code"] if n.get("issues") else "噪音",
+            ),
+            "原话内容": (n["issues"][0]["evidence_quote"] if n.get("issues") else "")[:180],
+        }
+        for n in ga.get("noise_excluded_details", [])
+    ]
+    if noise_rows:
+        st.dataframe(pd.DataFrame(noise_rows), width="stretch", hide_index=True)
+    else:
+        st.info("本批次未检出需剔除的非研发噪音评价。")
 
 # ==================== 底部：体验反馈收集（支持飞书 Webhook 永久推送 & 一键隐藏） ====================
 hide_feedback = os.environ.get("HIDE_FEEDBACK_FORM", "false").strip().lower() in ("1", "true", "yes")
