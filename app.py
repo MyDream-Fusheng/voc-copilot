@@ -497,7 +497,6 @@ if all_ranked:
     with col_chart_r:
         if len(cb) > 1:
             st.subheader("各国市场口碑对比")
-            st.caption("按真实均分从低到高排序，快速定位急需本地化攻坚的海外市场。")
             c_df = pd.DataFrame([
                 {
                     "国家": c["country"],
@@ -508,8 +507,14 @@ if all_ranked:
                 }
                 for c in cb
             ])
+            if len(c_df) > 15:
+                st.caption(f"共覆盖 {len(c_df)} 个国家，图表聚焦样本最主要且评分偏低的 Top 15 预警市场。")
+                chart_df = c_df.sort_values(["平均星级", "样本量"], ascending=[True, False]).head(15)
+            else:
+                st.caption("按真实均分从低到高排序，快速定位急需本地化攻坚的海外市场。")
+                chart_df = c_df
             c_chart = (
-                alt.Chart(c_df)
+                alt.Chart(chart_df)
                 .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
                 .encode(
                     x=alt.X("平均星级:Q", scale=alt.Scale(domain=[0, 5]), title="市场平均评分（满分 5★）"),
@@ -524,6 +529,9 @@ if all_ranked:
                 .properties(height=340)
             )
             st.altair_chart(c_chart, use_container_width=True)
+            if len(c_df) > 15:
+                with st.expander(f"查看全部 {len(c_df)} 个国家站点完整评分表"):
+                    st.dataframe(c_df.sort_values("平均星级"), width="stretch", hide_index=True)
         else:
             st.subheader("各研发部门扣星责任分布")
             st.caption("汇总各研发与运营团队对总分拉低的责任占比。")
