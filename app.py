@@ -4,6 +4,7 @@ import glob
 import io
 import json
 import os
+import random
 import re
 import urllib.request
 
@@ -660,6 +661,30 @@ with tab_prd:
     )
 
 with tab_audit:
+    st.markdown("#### 0. 生产批次无真值质控雷达（无需标准答案即可预警）")
+    other_cnt = sum(x["mention_count"] for x in all_ranked if x["tag_code"] == "OTHER_Emerging_Issue")
+    other_pct = round(other_cnt / max(1, ov["valid_reviews_count"]) * 100, 1)
+    t1_total = rb.get("tier1_light_resolved", 0) + rb.get("tier1_escalated_to_tier2", 0)
+    esc_pct = round(rb.get("tier1_escalated_to_tier2", 0) / max(1, t1_total) * 100, 1) if t1_total else 0.0
+
+    h1, h2, h3 = st.columns(3)
+    h1.metric("未归类溢出率 (OTHER 槽)", f"{other_pct}%", f"命中 {other_cnt} 条（健康红线 <= 10%）", delta_color="off")
+    h2.metric("小模型异常转诊率", f"{esc_pct}%" if t1_total else "未走级联初诊", f"转专家 {rb.get('tier1_escalated_to_tier2', 0)} / 初诊 {t1_total} 条" if t1_total else "全量直审模式", delta_color="off")
+    h3.metric("零幻觉 & 零丢包审计", f"{verified_rate:.1f}%", f"幻觉 {blocked_cards} ｜ 异常 {ga.get('parse_or_api_error_count', 0)}", delta_color="off")
+
+    alerts = []
+    if other_pct > 10.0:
+        alerts.append(f"未归类溢出率达 {other_pct}%（超过 10% 警戒线），说明上传数据的部分主流痛点尚未被当前标签覆盖，建议扩充标签后再跑。")
+    if t1_total >= 10 and esc_pct > 35.0:
+        alerts.append(f"小模型异常转诊率达 {esc_pct}%（超过 35%），说明本批短评含大量反讽或复杂行业黑话，建议直接切至「DeepSeek-V3 全量旗舰精审」。")
+    if blocked_cards > 0 or ga.get("parse_or_api_error_count", 0) > 0:
+        alerts.append("本批次存在被护栏拦截的幻觉引文或接口超时异常，请核对下方明细表。")
+    if alerts:
+        for msg in alerts:
+            st.warning(msg)
+    else:
+        st.success("生产质控绿灯：当前标签模板覆盖度良好、引文 100% 真实可溯源、模型转诊率处于健康区间。")
+
     st.markdown("#### 1. 模型调度与耗时成本明细")
     if rb and rb.get("single_model_direct", 0) > 0:
         r1, r2, r3, r4 = st.columns(4)
@@ -722,6 +747,64 @@ with tab_audit:
         st.dataframe(pd.DataFrame(noise_rows), width="stretch", hide_index=True)
     else:
         st.info("本批次未检出需剔除的非研发噪音评价。")
+
+    st.markdown("#### 5. 2 分钟人工抽检质控台（面向未知新上传数据的真实准确率摸底）")
+    st.caption("当上传全新产品评论无标准答案时，随机抽取 15 条结果快速核对原文；取消勾选误判条目即可即时算出本批次抽检准确率。")
+
+    # 将按标签聚合的证据还原为按 review_id 聚合的独立样本池
+    review_audit_pool = {}
+    for x in all_ranked:
+        for ev in x.get("evidences", []):
+            rid = ev["review_id"]
+            entry = review_audit_pool.setdefault(rid, {
+                "评论 ID": rid,
+                "星级": f"{ev['rating']}★" if ev.get("rating") is not None else "无星级",
+                "tags": [],
+                "quotes": [],
+            })
+            if x["name_zh"] not in entry["tags"]:
+                entry["tags"].append(x["name_zh"])
+            entry["quotes"].append(f"[{ev['summary_zh']}] {ev['evidence_quote']}")
+    for n in ga.get("noise_excluded_details", []):
+        rid = n["review_id"]
+        iss = n["issues"][0] if n.get("issues") else {}
+        review_audit_pool[rid] = {
+            "评论 ID": rid,
+            "星级": f"{n['rating']}★" if n.get("rating") is not None else "无星级",
+            "tags": [noise_label_map.get(iss.get("tag_code", ""), "非研发噪音")],
+            "quotes": [iss.get("evidence_quote", "")],
+        }
+
+    pool_list = list(review_audit_pool.values())
+    if pool_list:
+        if "qa_seed" not in st.session_state:
+            st.session_state["qa_seed"] = 42
+        if st.button("换一批随机抽检 (最多 15 条)"):
+            st.session_state["qa_seed"] += 1
+
+        rng = random.Random(st.session_state["qa_seed"])
+        sampled_qa = rng.sample(pool_list, min(15, len(pool_list)))
+        qa_df = pd.DataFrame([
+            {
+                "评论 ID": it["评论 ID"],
+                "星级": it["星级"],
+                "AI 归因标签": " + ".join(it["tags"]),
+                "中文归因与原文证据": " ｜ ".join(it["quotes"])[:240],
+                "人工核对准确": True,
+            }
+            for it in sampled_qa
+        ])
+        edited_qa = st.data_editor(
+            qa_df,
+            key=f"qa_editor_{st.session_state['qa_seed']}_{len(pool_list)}",
+            width="stretch",
+            hide_index=True,
+            disabled=["评论 ID", "星级", "AI 归因标签", "中文归因与原文证据"],
+        )
+        pass_cnt = int(edited_qa["人工核对准确"].sum())
+        st.info(f"当前抽检样本准确率：**{pass_cnt} / {len(edited_qa)}（{round(pass_cnt / len(edited_qa) * 100, 1)}%）** — 请逐条核对原文后取消勾选误标行以获取真实抽检分。")
+    else:
+        st.info("当前批次暂无可供抽检的非纯好评结果。")
 
 # ==================== 底部：体验反馈收集（支持飞书 Webhook 永久推送 & 一键隐藏） ====================
 hide_feedback = os.environ.get("HIDE_FEEDBACK_FORM", "false").strip().lower() in ("1", "true", "yes")
