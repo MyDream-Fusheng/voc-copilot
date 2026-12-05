@@ -87,20 +87,11 @@ $$\text{月度盈亏平衡付费客户数 } Q_{\text{BEP}} = \left\lceil \frac{�
 
 ---
 
-## 五、3 分钟免费部署公网在线链接 & 收集真实用户试用 SOP
+## 五、公网在线链接已部署上线 & 跨品类胶囊扩展验证
 
-项目代码已预先做好云端密钥兼容（`app.py` 自动支持 `Streamlit Secrets`），无需购买任何服务器，3 步即可生成永久可访问的公网网址：
-
-1. **推送代码至 GitHub 仓库**（`.gitignore` 已严密封锁本地 `.env` 与 `.history/`，确保密钥 0 泄露）：
-   在终端依次执行：`git init` → `git add .` → `git commit -m "feat: Global VoC-to-PRD Copilot v1.0"`，推送到个人 GitHub 仓库。
-2. **一键绑定 Streamlit Community Cloud（永久免费）**：
-   登录 [share.streamlit.io](https://share.streamlit.io/) → 点击 `Create app` → 选择仓库，主文件填 `app.py`。
-3. **填入云端环境变量保险箱（Advanced Settings -> Secrets）**：
-   ```toml
-   LLM_API_KEY = "你的硅基流动 sk- 密钥"
-   LLM_BASE_URL = "https://api.siliconflow.cn/v1"
-   LLM_MODEL_MAIN = "deepseek-ai/DeepSeek-V3"
-   LLM_MODEL_LIGHT = "Qwen/Qwen2.5-7B-Instruct"
-   ```
-4. **外部真实试用漏斗收集**：
-   网页打开即秒加载 **9 国 1,508 条全量立项看板**，底部内置 **「外部体验官 10 秒反馈打卡」** 表单，发给 10~20 位产品经理同学/学长体验后，反馈将沉淀至反馈日志形成外部验证闭环。
+* **🌐 永久公网可访问链接**：https://voc-copilot-iprvbdjpyd2nrietuvpf3z.streamlit.app/ （托管于 Streamlit Community Cloud，已绑定 GitHub `main` 分支，后续每次 `git push` 自动热更新）。
+* **🧪 跨品类“胶囊咖啡机”复用实测（影石 Insta360）**：
+  - 在**零修改任何后端流水线代码**的前提下，仅拉取美/英/日/德/法 5 国 500 条真实评价（[insta360_reviews.csv](file:///Users/fusheng/Desktop/voc-copilot/data/raw/insta360_reviews.csv)）并新增相机专属配置卡 [taxonomy_insta360.json](file:///Users/fusheng/Desktop/voc-copilot/configs/taxonomy_insta360.json)；
+  - 跑通 100 条 5 国混合样本实测（[insta360_pilot_100_report.json](file:///Users/fusheng/Desktop/voc-copilot/data/processed/insta360_pilot_100_report.json)）：**`0` 处假引文漏出、`0` 条接口报错**，精准抓出 TOP 3 止血项——`剪辑工作流与强制水印导出坑 (-0.7360★)`、`App 闪退与 10GB 臃肿 (-0.5658★)`、`iPad/横屏适配缺失 (-0.4246★)` 及 `开屏云服务广告骚扰 (-0.3588★)`。
+* **📣 外部真实试用漏斗收集**：
+  网页底部内置 **「外部体验官 10 秒反馈打卡」** 表单，发给 10~20 位产品经理同学/学长体验后，反馈将自动记录形成外部实测闭环。

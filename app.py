@@ -32,7 +32,7 @@ MODEL_OPTIONS = {
 with st.sidebar:
     st.header("⚙️ 分析参数设置")
 
-    config_files = sorted(glob.glob("configs/taxonomy_*.json"))
+    config_files = sorted(glob.glob("configs/taxonomy_*.json"), key=lambda p: (0 if "plaud" in p else 1, p))
     cfg_labels = {}
     for path in config_files:
         cfg_data, _ = load_taxonomy(path)
@@ -48,16 +48,25 @@ with st.sidebar:
 
     data_mode = st.radio(
         "2. 选择评论数据源",
-        ["模式 A：内置 Plaud 全球多国真实评论大库", "模式 B：上传自有评论表 (CSV / JSON)"],
+        ["模式 A：内置对应硬件全球多国真实评论库", "模式 B：上传自有评论表 (CSV / JSON)"],
     )
 
     model_label = st.selectbox("3. 选择 AI 归因路由策略", list(MODEL_OPTIONS.keys()), index=0)
     model_choice = MODEL_OPTIONS[model_label]
 
+    PRODUCT_DATASETS = {
+        "configs/taxonomy_plaud.json": ("data/raw/reviews_raw.json", "data/processed/full_global_plaud_report.json"),
+        "configs/taxonomy_insta360.json": ("data/raw/insta360_reviews.json", "data/processed/insta360_pilot_100_report.json"),
+    }
+    raw_dataset_path, precomputed_report_path = PRODUCT_DATASETS.get(
+        selected_cfg_path,
+        ("data/raw/reviews_raw.json", "data/processed/full_global_plaud_report.json"),
+    )
+
     uploaded_reviews = None
     sample_size = 30
     if data_mode.startswith("模式 A"):
-        sample_size = st.slider("实时重跑抽样条数（取自全球多国真评价池）", min_value=10, max_value=500, value=30, step=10)
+        sample_size = st.slider("实时重跑抽样条数（取自当前产品全球评价池）", min_value=10, max_value=300, value=30, step=10)
     else:
         up_file = st.file_uploader("上传含评论正文 (text/review) 与星级 (rating) 的表格", type=["csv", "json"])
         if up_file is not None:
@@ -95,14 +104,10 @@ with st.sidebar:
 
     run_btn = st.button("🚀 开始实时脱水归因分析", type="primary", use_container_width=True)
 
-# ==================== 默认秒开 300 条全量真数据报告 ====================
-DEFAULT_PATHS = [
-    "data/processed/full_global_plaud_report.json",
-    "data/processed/full_300_plaud_report.json",
-    "data/processed/demo_sample_report.json",
-]
-if "board_report" not in st.session_state:
-    for p in DEFAULT_PATHS:
+# ==================== 切换硬件胶囊时自动加载对应预热示例；点击按钮则实时调用流水线 ====================
+if st.session_state.get("active_cfg_path") != selected_cfg_path:
+    st.session_state["active_cfg_path"] = selected_cfg_path
+    for p in (precomputed_report_path, "data/processed/demo_sample_report.json"):
         if os.path.exists(p):
             with open(p, "r", encoding="utf-8") as f:
                 st.session_state["board_report"] = json.load(f)
@@ -115,7 +120,7 @@ if run_btn:
             st.stop()
         batch = uploaded_reviews
     else:
-        with open("data/raw/reviews_raw.json", "r", encoding="utf-8") as f:
+        with open(raw_dataset_path, "r", encoding="utf-8") as f:
             all_raw = json.load(f)
         batch = all_raw[:sample_size]
 

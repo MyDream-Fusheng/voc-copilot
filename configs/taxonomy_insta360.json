@@ -1,0 +1,102 @@
+{
+  "profile_id": "insta360_camera_v1.0",
+  "product_name": "Insta360 运动与全景相机（X4 / X5 / Ace / Flow 系列）",
+  "tags": [
+    {
+      "tag_code": "HW_Thermal_Battery",
+      "name_zh": "机身发热死机与电池续航故障",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "相机录制时严重过热发烫关机、电池续航过短、充不进电或设备本体硬件损坏无法开机"
+    },
+    {
+      "tag_code": "HW_Optics_Audio_Waterproof",
+      "name_zh": "镜头画质、防水起雾与物理收音",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "机身水下进水或镜头起雾、镜头划伤易碎、传感器画质/防抖硬件缺陷、硬件自带麦克风收音或物理按键/配件结构缺陷"
+    },
+    {
+      "tag_code": "FW_Camera_Connection",
+      "name_zh": "相机/云台蓝牙Wi-Fi连接与遥控图传断连",
+      "department": "固件连接与图传组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "手机 App 与相机/Flow 云台/遥控器之间蓝牙或 Wi-Fi 频繁断连、连不上、Wi-Fi 批量导素材极慢、或远程控制画面预览黑屏（Remote preview black）"
+    },
+    {
+      "tag_code": "FW_Update_Mic_Compat",
+      "name_zh": "固件升级失败与外接蓝牙麦兼容故障",
+      "department": "固件连接与图传组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "固件下载升级反复失败/占空间重下、升级后出现双轨音频/外接蓝牙麦克风（AirPods 等）录声故障、或强制开机激活障碍"
+    },
+    {
+      "tag_code": "APP_Crash_Performance_Bloat",
+      "name_zh": "App 闪退卡死、手机发烫与体积臃肿",
+      "department": "客户端性能与稳定性组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "剪辑或导出时 App 频繁闪退卡死、打不开 App、导致手机严重发热卡顿、安装包动辄数 GB 且缓存占据十几 GB 手机空间"
+    },
+    {
+      "tag_code": "APP_Editing_UX_Export",
+      "name_zh": "剪辑工作流难用、强推AI剪辑与水印导出坑",
+      "department": "客户端交互与剪辑组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "App 改版后操作反直觉难用、新手教程弹窗打断拍摄、强制硬推 AI 自动剪辑导致长视频难精剪、导出视频强制重置打开水印（Watermark）、画质压缩或无法脱离相机查看已下载素材"
+    },
+    {
+      "tag_code": "APP_MultiDevice_Adaptation",
+      "name_zh": "iPad 平板/横屏与新款手机屏幕适配缺失",
+      "department": "客户端交互与剪辑组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "App 未适配 iPad 大屏（窗口缩成手机大小/平板闪退）、缺乏锁死横屏模式（Landscape mode）、未适配新款折叠/窄屏手机比例或缺乏本地文件导入导出入口"
+    },
+    {
+      "tag_code": "BIZ_Ads_Cloud_Upsell",
+      "name_zh": "开屏广告泛滥与云服务强迫推销骚扰",
+      "department": "商业化与会员运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "打开 App 频繁弹出云存储/会员推销广告或推送通知发广告，严重阻断用户急着抓拍的流程、反复弹窗骚扰已拒绝购买的用户"
+    },
+    {
+      "tag_code": "BIZ_Privacy_Permissions_Support",
+      "name_zh": "过度索取系统权限、账号登录与售后差",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "App 索取过多不必要的手机隐私权限、强制账号登录、云服务订阅扣费/退款纠纷或官方客服售后敷衍推诿"
+    },
+    {
+      "tag_code": "NOISE_Pure_Emotion",
+      "name_zh": "无具体事实的纯情绪宣泄",
+      "department": "非研发噪音（已剔除）",
+      "track": "Excluded_Noise",
+      "is_noise": true,
+      "definition": "仅有辱骂、感叹或极笼统抱怨词，不含任何可定位到具体相机硬件、连接、剪辑或广告模块的可执行细节"
+    },
+    {
+      "tag_code": "NOISE_Non_Product_Issue",
+      "name_zh": "商店下载安装故障与纯物流吐槽",
+      "department": "非研发噪音（已剔除）",
+      "track": "Excluded_Noise",
+      "is_noise": true,
+      "definition": "纯抱怨无法从应用商店下载应用、快递发货慢或未买相机路人误下 App 留评"
+    },
+    {
+      "tag_code": "OTHER_Emerging_Issue",
+      "name_zh": "新发未归类具体痛点（开放雷达槽）",
+      "department": "待产品经理复核定类",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "开放世界兜底槽：确属具体的相机软硬件或生态问题，但明显无法归入上方任何已知标签的新发问题"
+    }
+  ]
+}

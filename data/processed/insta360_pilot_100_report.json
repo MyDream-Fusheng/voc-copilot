@@ -1,0 +1,1084 @@
+{
+  "product_name": "Insta360 运动与全景相机（X4 / X5 / Ace / Flow 系列）",
+  "overview": {
+    "total_reviews": 100,
+    "countries_covered": 5,
+    "skipped_pure_positive_5star": 14,
+    "sent_to_llm": 86,
+    "noise_excluded_count": 5,
+    "valid_reviews_count": 95,
+    "raw_avg_rating": 2.41,
+    "effective_avg_rating": 2.442,
+    "rating_uplift_clean": 0.032
+  },
+  "country_breakdown": [
+    {
+      "country": "US",
+      "total": 20,
+      "low_star_1_to_3": 12,
+      "avg_rating": 2.85
+    },
+    {
+      "country": "GB",
+      "total": 20,
+      "low_star_1_to_3": 15,
+      "avg_rating": 2.25
+    },
+    {
+      "country": "JP",
+      "total": 20,
+      "low_star_1_to_3": 19,
+      "avg_rating": 1.9
+    },
+    {
+      "country": "DE",
+      "total": 20,
+      "low_star_1_to_3": 16,
+      "avg_rating": 2.55
+    },
+    {
+      "country": "FR",
+      "total": 20,
+      "low_star_1_to_3": 13,
+      "avg_rating": 2.5
+    }
+  ],
+  "routing_breakdown": {
+    "tier0_skipped_free": 14,
+    "tier1_light_resolved": 8,
+    "tier1_escalated_to_tier2": 3,
+    "tier2_main_direct": 75,
+    "single_model_direct": 0
+  },
+  "guardrail_audit": {
+    "blocked_hallucination_or_tag_count": 0,
+    "parse_or_api_error_count": 0,
+    "blocked_details": [],
+    "parse_error_details": [],
+    "noise_excluded_details": [
+      {
+        "review_id": "INSTA_DE_002",
+        "rating": 3,
+        "issues": [
+          {
+            "tag_code": "NOISE_Pure_Emotion",
+            "is_noise": true,
+            "evidence_quote": "iPhone Duo???. Bitte möglichst zeitnah Umsetzen. Danke schön",
+            "summary_zh": "无具体事实的纯情绪宣泄"
+          }
+        ]
+      },
+      {
+        "review_id": "INSTA_DE_010",
+        "rating": 3,
+        "issues": [
+          {
+            "tag_code": "NOISE_Pure_Emotion",
+            "is_noise": true,
+            "evidence_quote": "Y. Verbuggt und unübersichtlich",
+            "summary_zh": "无具体事实的纯情绪宣泄"
+          }
+        ]
+      },
+      {
+        "review_id": "INSTA_DE_017",
+        "rating": 1,
+        "issues": [
+          {
+            "tag_code": "NOISE_Pure_Emotion",
+            "is_noise": true,
+            "evidence_quote": "Es Kotzt mich an!",
+            "summary_zh": "纯情绪宣泄"
+          }
+        ]
+      },
+      {
+        "review_id": "INSTA_FR_007",
+        "rating": 1,
+        "issues": [
+          {
+            "tag_code": "NOISE_Pure_Emotion",
+            "is_noise": true,
+            "evidence_quote": "Catastrophique !!!. Une honte auprès des développeurs incompétents face à un bon produit. Changez votre staff…",
+            "summary_zh": "纯情绪宣泄无具体问题"
+          }
+        ]
+      },
+      {
+        "review_id": "INSTA_FR_009",
+        "rating": 1,
+        "issues": [
+          {
+            "tag_code": "NOISE_Non_Product_Issue",
+            "is_noise": true,
+            "evidence_quote": "No puedo descargarla. No la puedo descargarla",
+            "summary_zh": "无法下载应用"
+          }
+        ]
+      }
+    ]
+  },
+  "telemetry": {
+    "model_used": "cascade_router",
+    "llm_calls": 89,
+    "wall_clock_sec": 111.64,
+    "avg_ttft_sec": 3.893,
+    "total_prompt_tokens": 138027,
+    "total_completion_tokens": 11667,
+    "total_cost_cny": 0.32703,
+    "commercial_fair_cost_cny": 0.33281
+  },
+  "track_a_agile_hotfix": [
+    {
+      "tag_code": "APP_Editing_UX_Export",
+      "name_zh": "剪辑工作流难用、强推AI剪辑与水印导出坑",
+      "department": "客户端交互与剪辑组",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🔴 P0 紧急阻断",
+      "mention_count": 32,
+      "mention_share_pct": 33.7,
+      "avg_issue_rating": 1.94,
+      "star_drag": -0.736,
+      "evidences": [
+        {
+          "review_id": "INSTA_US_009",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-28",
+          "summary_zh": "云导出视频角度错乱",
+          "evidence_quote": "When “cloud exporting,” the entire thing video comes out rotated???? With random/incorrect camera angle? / Full of bugs glitches and AI trash. Never have I seen editing software that’s so full of bugs and glitches and crashes, with AI garbage shoved down your throat without consent."
+        },
+        {
+          "review_id": "INSTA_US_010",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-27",
+          "summary_zh": "新手教程弹窗频繁打断操作",
+          "evidence_quote": "Every time I open it to use it for anything, all it ever does is shove tutorials down my throat."
+        },
+        {
+          "review_id": "INSTA_US_012",
+          "country": "US",
+          "rating": 3,
+          "date": "2026-11-24",
+          "summary_zh": "AI剪辑不可控",
+          "evidence_quote": "I wish the AI editor was guidable, it would help make it such a better starting point for your edits."
+        },
+        {
+          "review_id": "INSTA_US_014",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-23",
+          "summary_zh": "新版剪辑功能难用",
+          "evidence_quote": "the new update has killed its chances. its absolute garabage now and its really annoying for content creators who have to use this app to do what they gotta do."
+        },
+        {
+          "review_id": "INSTA_US_016",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-21",
+          "summary_zh": "导出失败",
+          "evidence_quote": "now it’s saying export failed.."
+        },
+        {
+          "review_id": "INSTA_US_019",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-18",
+          "summary_zh": "无法进行视频编辑",
+          "evidence_quote": "Dose not allow me to edit videos"
+        },
+        {
+          "review_id": "INSTA_GB_003",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-11-23",
+          "summary_zh": "App 剪辑工作流难用",
+          "evidence_quote": "I’m trying to edit so I can adjust the volume so I can hear one of the audios better. I’ve got such a great clip which will help my business tremendously but I can’t post it as there is no visible option on the app."
+        },
+        {
+          "review_id": "INSTA_GB_018",
+          "country": "GB",
+          "rating": 2,
+          "date": "2026-08-26",
+          "summary_zh": "导出视频与预览不符",
+          "evidence_quote": "Frequent issues where you spend hours editing footage from the X5 and when you export the video it bears no resemblance to the preview footage."
+        },
+        {
+          "review_id": "INSTA_GB_019",
+          "country": "GB",
+          "rating": 4,
+          "date": "2026-08-23",
+          "summary_zh": "导出360图片格式不兼容",
+          "evidence_quote": "Export to phone 360 picture. Google picture app not see 360 picture"
+        },
+        {
+          "review_id": "INSTA_JP_001",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-11-22",
+          "summary_zh": "方向固定预览功能缺失",
+          "evidence_quote": "昔あった方向を固定してプレビューが何故か出来なくなっています。例えば峠道で左右にコーナリングしていると、方位の変化につられてカメラの視点が変わります。360度カメラなんだから好きな方向に（進行方向など）固定すればイイじゃんと思うけど、何故かその工程は動画のトリムをした後じゃ無いとできない仕様っぽい。 / 1時間撮ったら1時間（とまではいかなくても）近くクルクル視点に振り回されながらやっと動画のどこ使うのか決めて（決まるかぁ？）トリム。で、やっと本編集ですよ。キーフレーム打って画角変えたりエフェクト入れたり、、、何時間かかるんよ？"
+        },
+        {
+          "review_id": "INSTA_JP_002",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-11-16",
+          "summary_zh": "剪辑工作流难用",
+          "evidence_quote": "あと　下手なだけかもしれませんがうまく使いこなせません。"
+        },
+        {
+          "review_id": "INSTA_JP_005",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-10-27",
+          "summary_zh": "剪辑操作不直观难用",
+          "evidence_quote": "直感的に編集が難しい。"
+        },
+        {
+          "review_id": "INSTA_JP_007",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-10-09",
+          "summary_zh": "固件升级重置所有设置",
+          "evidence_quote": "Flow2Proで使用してます。2.27.1のバージョンにアップしたら、今までの設定が全部リセットされた。 / 以前から左右追尾で被写体を見失うと左右に振れ幅が１度２度４度８度16度32度と行った感じで左右にブンブン首を振る現象があったが、バージョンアップ前と比べて、追尾性能が格段に下がり、正面2mの被写体が左右にゆらゆら揺れるだけで前述の挙動にすぐなってしまい、全く使えないものになってしまった。 / プロフレーミンググリッドでテンキー8の位置を設定しても、だんだん7や9になってしまいフレームアウトしてしまう、これもバージョンアップしてこうなってしまい使い物にならない。 / あとプロフレーミンググリッドは以前からダメな仕様として、縦でテンキー8に合わしたあと、右ダブルクリックでスマホを横にした時、縦の位置の8のままなので、横だと4の位置となり、上ではなく左を指定してしまう。"
+        },
+        {
+          "review_id": "INSTA_JP_010",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-09-22",
+          "summary_zh": "未完成编辑不自动保存",
+          "evidence_quote": "「さらに編集する」まで進まないと下書きとして保存されないため、それ以前に落ちると素材選択や編集を最初からやり直すことになります。"
+        },
+        {
+          "review_id": "INSTA_JP_012",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-09-05",
+          "summary_zh": "AI成片界面退出逻辑导致误删素材",
+          "evidence_quote": "退出 AI 成片界面时提示编辑内容将被删除，确定后自动返回已打开的素材的预览界面，这个界面删除素材的按钮跟 AI 成片的退出按钮在相同位置，极易造成误删素材。"
+        },
+        {
+          "review_id": "INSTA_JP_013",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-09-03",
+          "summary_zh": "剪辑过程无法保存",
+          "evidence_quote": "テンプレートで編集するときは、横型の動画を縦型にしたいとかズームして使いたい時は、proという編集画面で変えられるけど、データとして書き出しをしないとズームなどの編集過程が保存されないので、前の画面(動画の長さを選択したり動画を置き換えできる画面)に戻ると、ズームなどの編集が全てリセットされてやり直し。 / 後から動画を差し替えたいとか別の場面を切り出したいとかなった時は全ての編集をやり直さなきゃいけないのはキツイ。。 / データ書き出しをすると編集過程は保存されてるけど、proの編集画面しかいじれず、動画の置き換えなどができる画面にはいけない。。。"
+        },
+        {
+          "review_id": "INSTA_JP_015",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-09-01",
+          "summary_zh": "AI剪辑后导出失败",
+          "evidence_quote": "エクスポートが失敗する. AI編集で良い動画が作成されるのに、エクスポートで失敗します。"
+        },
+        {
+          "review_id": "INSTA_JP_019",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-08-26",
+          "summary_zh": "UI翻译与响应速度差",
+          "evidence_quote": "日本語の翻訳やuiの精度も悪いし反応が遅かったりとまだまだ改善すべき点が多く、アプリ管理はdjiには劣るため、もっと頑張ってほしい。"
+        },
+        {
+          "review_id": "INSTA_JP_020",
+          "country": "JP",
+          "rating": 3,
+          "date": "2026-08-21",
+          "summary_zh": "AI编辑导出音乐版权限制",
+          "evidence_quote": "せっかくセンスの良いAI編集なのに著作権の絡みでYouTubeにもInstagramにも載せれないか制限がかかる…"
+        },
+        {
+          "review_id": "INSTA_DE_005",
+          "country": "DE",
+          "rating": 4,
+          "date": "2026-11-07",
+          "summary_zh": "Apple Watch缺少暂停录制功能",
+          "evidence_quote": "Allerdings fehlt mir auf meiner Apple Watch eine Funktion zum Pausieren der Aufnahme. Sie wird immer gestoppt, und dadurch beendet."
+        },
+        {
+          "review_id": "INSTA_DE_009",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-10-09",
+          "summary_zh": "App导航混乱与相机操作逻辑不一致",
+          "evidence_quote": "die Navigation ist unübersichtlich und hat nicht die gleiche Logik wie die Bedienung an der Kamera"
+        },
+        {
+          "review_id": "INSTA_DE_013",
+          "country": "DE",
+          "rating": 3,
+          "date": "2026-09-26",
+          "summary_zh": "菜单导航不直观",
+          "evidence_quote": "unnötig unübersichtliche Menüführung / keine einfache Möglichkeit beliebigen Ton oder Musik einzuschneiden den man auf dem gleichen Gerät hat / 2D-Export bearbeiteter Videos ist nicht sehr intuitiv skalierbar und dauert sehr lang"
+        },
+        {
+          "review_id": "INSTA_DE_015",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-09-22",
+          "summary_zh": "移除照片转视频导出功能",
+          "evidence_quote": "Meine dauergenutzte Lieblingsfunktion, aus einem Foto einen kurzen 20 Sekunden Film zu exportieren ist weg!"
+        },
+        {
+          "review_id": "INSTA_DE_020",
+          "country": "DE",
+          "rating": 1,
+          "date": "2026-08-30",
+          "summary_zh": "关键帧功能失效与导出不一致",
+          "evidence_quote": "Neben ständigen Abstürzen der App ist vor allem das nicht funktionieren der Keyframes sehr nervig, im Projekt scheint zunächst alles in Ordnung aber nach dem Export sieht plötzlich alles anders aus."
+        },
+        {
+          "review_id": "INSTA_FR_003",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-11-06",
+          "summary_zh": "强制开启水印导致导出失败",
+          "evidence_quote": "Arrêtez de forcer la remise ON du filigrane. J’ai perdu 10 exports avec la remise forcée du filigrane en ON"
+        },
+        {
+          "review_id": "INSTA_FR_008",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-09-29",
+          "summary_zh": "剪辑功能卡顿难用",
+          "evidence_quote": "C’est impossible de créer un montage correctement, cela est frustrant de ne pas avancer car l’application est trop lente !"
+        },
+        {
+          "review_id": "INSTA_FR_014",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-08-22",
+          "summary_zh": "手机端与相机设置不同步",
+          "evidence_quote": "on n’a pas les même réglages que sur la caméra après"
+        },
+        {
+          "review_id": "INSTA_FR_015",
+          "country": "FR",
+          "rating": 3,
+          "date": "2026-08-20",
+          "summary_zh": "新手引导不足难上手",
+          "evidence_quote": "Pour quelqu’un de non familiarisé à ce genre d’outil, la prise en main et l’utilisation, compte tenu des instructions fournies, donne juste envie de renoncer. / beaucoup de fonctionnalités, des commandes aux multiples actions participent à la complexité."
+        },
+        {
+          "review_id": "INSTA_FR_016",
+          "country": "FR",
+          "rating": 4,
+          "date": "2026-08-19",
+          "summary_zh": "剪辑序列数量限制",
+          "evidence_quote": "En revanche, lorsque nous voulons faire des montages, nous sommes limitées en terme de nombre de séquences filmées (20 si je ne me trompe pas)."
+        },
+        {
+          "review_id": "INSTA_FR_017",
+          "country": "FR",
+          "rating": 4,
+          "date": "2026-08-10",
+          "summary_zh": "导出时无法保留时间戳",
+          "evidence_quote": "I cannot keep the timestamp when exporting to my phone via the app."
+        },
+        {
+          "review_id": "INSTA_FR_019",
+          "country": "FR",
+          "rating": 2,
+          "date": "2026-07-29",
+          "summary_zh": "预览画质仅240p",
+          "evidence_quote": "Le preview est à peine en 240p"
+        },
+        {
+          "review_id": "INSTA_FR_020",
+          "country": "FR",
+          "rating": 4,
+          "date": "2026-07-23",
+          "summary_zh": "视频编辑器功能简陋",
+          "evidence_quote": "un éditeur vidéo des plus basique, manque cruellement d’outils"
+        }
+      ]
+    },
+    {
+      "tag_code": "APP_Crash_Performance_Bloat",
+      "name_zh": "App 闪退卡死、手机发烫与体积臃肿",
+      "department": "客户端性能与稳定性组",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🔴 P0 紧急阻断",
+      "mention_count": 21,
+      "mention_share_pct": 22.1,
+      "avg_issue_rating": 1.81,
+      "star_drag": -0.5658,
+      "evidences": [
+        {
+          "review_id": "INSTA_US_009",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-28",
+          "summary_zh": "App随机崩溃与导出故障",
+          "evidence_quote": "It crashes randomly when exporting, when editing, etc. if you leave the app for too long it disconnects from the camera which can cause a crash when reloading."
+        },
+        {
+          "review_id": "INSTA_US_016",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-21",
+          "summary_zh": "App频繁闪退",
+          "evidence_quote": "I can’t use the app consistently without it force closing!"
+        },
+        {
+          "review_id": "INSTA_GB_006",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-11-01",
+          "summary_zh": "App频繁闪退卡死",
+          "evidence_quote": "Keeps crashing.. Can’t do anything on it these days. Phone just crashes. This is the only app that ever does this."
+        },
+        {
+          "review_id": "INSTA_GB_007",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-11-01",
+          "summary_zh": "App体积臃肿过大",
+          "evidence_quote": "Bloatware!! Reduce the size!!. How much bigger are you planning to make this with all the AI bloatware? It’s now half the size of iOS itself!"
+        },
+        {
+          "review_id": "INSTA_GB_008",
+          "country": "GB",
+          "rating": 3,
+          "date": "2026-10-31",
+          "summary_zh": "App 占用大量存储空间，即使未存储任何文件也占用10GB",
+          "evidence_quote": "Documents and data take 10 gb even if nothing is stored on device"
+        },
+        {
+          "review_id": "INSTA_GB_011",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-10-07",
+          "summary_zh": "退出App时暂停音乐",
+          "evidence_quote": "Pauses music when exiting app."
+        },
+        {
+          "review_id": "INSTA_GB_014",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-10-03",
+          "summary_zh": "剪辑视频时App频繁卡顿闪退",
+          "evidence_quote": "Terrible app, keeps freezing lagging and crashing when editing videos."
+        },
+        {
+          "review_id": "INSTA_JP_010",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-09-22",
+          "summary_zh": "AI剪辑频繁闪退",
+          "evidence_quote": "AI編集では、素材選択中やクリップの手直し中に頻繁にアプリがクラッシュします。 / さらに現在は、保存済みの下書きを再編集しようとすると画面が固まり、そのままアプリが落ちます。 / 編集作業中はiPhoneの発熱もかなり大きいです。"
+        },
+        {
+          "review_id": "INSTA_JP_018",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-08-29",
+          "summary_zh": "App安装包过大占用空间",
+          "evidence_quote": "アプリ入れただけで4.5GB. 容量重すぎます。なんとかしてください。"
+        },
+        {
+          "review_id": "INSTA_DE_011",
+          "country": "DE",
+          "rating": 3,
+          "date": "2026-10-04",
+          "summary_zh": "导出时App频繁闪退",
+          "evidence_quote": "often during export the app just closes and I have to start the process again"
+        },
+        {
+          "review_id": "INSTA_DE_012",
+          "country": "DE",
+          "rating": 3,
+          "date": "2026-10-02",
+          "summary_zh": "App占用存储空间过大",
+          "evidence_quote": "Allerdings frisst sie gewaltige Mengen an plattenplatz. 20GB sind dann mal eben belegt- nachdem man prinzipiell alles in der App gelöscht hat."
+        },
+        {
+          "review_id": "INSTA_DE_016",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-09-20",
+          "summary_zh": "App频繁崩溃",
+          "evidence_quote": "Ständig abstürzte."
+        },
+        {
+          "review_id": "INSTA_DE_018",
+          "country": "DE",
+          "rating": 1,
+          "date": "2026-09-07",
+          "summary_zh": "占用存储空间过大",
+          "evidence_quote": "Verbraucht viel zu viel Speicher"
+        },
+        {
+          "review_id": "INSTA_DE_019",
+          "country": "DE",
+          "rating": 1,
+          "date": "2026-09-02",
+          "summary_zh": "App启动后立即崩溃",
+          "evidence_quote": "Jetzt beendet sie sich sofort beim Start nachdem 20 Sekunden das Startbild angezeigt wurde."
+        },
+        {
+          "review_id": "INSTA_DE_020",
+          "country": "DE",
+          "rating": 1,
+          "date": "2026-08-30",
+          "summary_zh": "App频繁崩溃",
+          "evidence_quote": "Ständig Abstürze und Keyframes versagen."
+        },
+        {
+          "review_id": "INSTA_FR_002",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-11-14",
+          "summary_zh": "App闪退无法编辑导出",
+          "evidence_quote": "La app crashea. No puedo editar ni exportar ningún video de mi camara porque la app se cierra."
+        },
+        {
+          "review_id": "INSTA_FR_008",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-09-29",
+          "summary_zh": "App卡顿导致手机发烫",
+          "evidence_quote": "L’application beug beaucoup trop. Le téléphone chauffe énormément et ralenti tout, j’ai en encore l’application d’ouverte et je galère d’écrire ce message."
+        },
+        {
+          "review_id": "INSTA_FR_010",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-09-25",
+          "summary_zh": "App体积臃肿占用3GB",
+          "evidence_quote": "Dommage que l’appli soit si lourde pour pas grand chose… En plus ils me répondent de vider le cache pour corriger ça alors que je voudrais juste un soft sur ios qui pèse la même chose que sur windows, soit 600Mo et pas 3Go…"
+        },
+        {
+          "review_id": "INSTA_FR_011",
+          "country": "FR",
+          "rating": 3,
+          "date": "2026-09-15",
+          "summary_zh": "App体积臃肿",
+          "evidence_quote": "2.46Gb sounds a bit much for an app that’s just here to interact with the camera"
+        },
+        {
+          "review_id": "INSTA_FR_018",
+          "country": "FR",
+          "rating": 4,
+          "date": "2026-08-08",
+          "summary_zh": "App体积臃肿",
+          "evidence_quote": "Too big. The app is good, nothing to say, but it’s so heavy like 1.7GB WITHOUT ANY FILES"
+        },
+        {
+          "review_id": "INSTA_FR_020",
+          "country": "FR",
+          "rating": 4,
+          "date": "2026-07-23",
+          "summary_zh": "iPad Pro M5性能卡顿",
+          "evidence_quote": "des ralentissements énormes sur iPad Pro M5"
+        }
+      ]
+    },
+    {
+      "tag_code": "APP_MultiDevice_Adaptation",
+      "name_zh": "iPad 平板/横屏与新款手机屏幕适配缺失",
+      "department": "客户端交互与剪辑组",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🔴 P0 紧急阻断",
+      "mention_count": 16,
+      "mention_share_pct": 16.8,
+      "avg_issue_rating": 2.0,
+      "star_drag": -0.4246,
+      "evidences": [
+        {
+          "review_id": "INSTA_US_005",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-30",
+          "summary_zh": "未适配iPhone Duo",
+          "evidence_quote": "Does not support iPhone Duo. It’s embarrassing that such a huge corporation couldn’t adjust its software for iPhone duo after so long time."
+        },
+        {
+          "review_id": "INSTA_US_006",
+          "country": "US",
+          "rating": 3,
+          "date": "2026-11-28",
+          "summary_zh": "用户抱怨App未适配横屏模式，强制用户不断旋转设备。",
+          "evidence_quote": "One day we will have an app that stays in landscape mode and doesn’t force you to keep rotating your device."
+        },
+        {
+          "review_id": "INSTA_US_011",
+          "country": "US",
+          "rating": 3,
+          "date": "2026-11-24",
+          "summary_zh": "App未适配iPad大屏",
+          "evidence_quote": "App is not optimized for iPad usage. Some screens maximize on the iPad while other screens reduce to phone size window."
+        },
+        {
+          "review_id": "INSTA_US_018",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-18",
+          "summary_zh": "缺乏iPhone Duo支持",
+          "evidence_quote": "How you going to release new updates without iPhone Duo support? Would make editing a lot easier."
+        },
+        {
+          "review_id": "INSTA_US_020",
+          "country": "US",
+          "rating": 5,
+          "date": "2026-11-16",
+          "summary_zh": "用户建议更新App以支持iPhone Duo充分利用整个屏幕",
+          "evidence_quote": "This app needs to be updated for iPhone Duo to fully utilize the whole screen"
+        },
+        {
+          "review_id": "INSTA_GB_004",
+          "country": "GB",
+          "rating": 2,
+          "date": "2026-11-06",
+          "summary_zh": "iPad大屏适配缺失",
+          "evidence_quote": "On a large-screen device like the iPad Pro, I would expect a more refined, responsive and properly adapted interface rather than what feels like an enlarged or poorly adapted mobile experience."
+        },
+        {
+          "review_id": "INSTA_JP_003",
+          "country": "JP",
+          "rating": 3,
+          "date": "2026-11-11",
+          "summary_zh": "缺乏横屏模式适配",
+          "evidence_quote": "Landscape mode. Dying for landscape mode that works on my iPhone Duo ! / Also want file import from files app!"
+        },
+        {
+          "review_id": "INSTA_JP_008",
+          "country": "JP",
+          "rating": 3,
+          "date": "2026-10-08",
+          "summary_zh": "iPad适配闪退无法编辑",
+          "evidence_quote": "8月頃からiPadでクラッシュする内容を投稿 一向に改善なく編集が一才出来ない状態がつづいている"
+        },
+        {
+          "review_id": "INSTA_JP_019",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-08-26",
+          "summary_zh": "横屏模式适配不足",
+          "evidence_quote": "画面を横にしてもほとんどのパラメータ設定は横にならない. カメラに接続した後で横画面のまま設定変更がしにくくて接続したまま使えるレベルではない。"
+        },
+        {
+          "review_id": "INSTA_DE_003",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-11-14",
+          "summary_zh": "iPad平板未适配",
+          "evidence_quote": "Habe es sein lassen da die Software für Tablet nicht optimiert wurde und es damit keinen Spaß macht."
+        },
+        {
+          "review_id": "INSTA_DE_004",
+          "country": "DE",
+          "rating": 1,
+          "date": "2026-11-11",
+          "summary_zh": "未适配iPhone Air屏幕",
+          "evidence_quote": "До сих пор экран не адаптирован под iPhone Air!"
+        },
+        {
+          "review_id": "INSTA_DE_008",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-10-13",
+          "summary_zh": "App未适配iPhone18 Pro Max",
+          "evidence_quote": "Das Problem liegt an der Insta360 App, die offensichtlich mit dem iPhone18 Pro Max noch nicht klarkommt."
+        },
+        {
+          "review_id": "INSTA_FR_001",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-11-30",
+          "summary_zh": "未适配新款手机屏幕",
+          "evidence_quote": "À quand la mise à jour du support de l’iPhone duo ?"
+        },
+        {
+          "review_id": "INSTA_FR_005",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-10-23",
+          "summary_zh": "App未适配iPad大屏",
+          "evidence_quote": "Pas optimiser en iPad. l’application ne s’afficher pas correctement sur l’iPad"
+        },
+        {
+          "review_id": "INSTA_FR_014",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-08-22",
+          "summary_zh": "缺少横屏模式",
+          "evidence_quote": "pas de mode paysage pour faire un vrai retour vidéo."
+        },
+        {
+          "review_id": "INSTA_FR_019",
+          "country": "FR",
+          "rating": 2,
+          "date": "2026-07-29",
+          "summary_zh": "iPad版缺少水平校准功能",
+          "evidence_quote": "sur la version iPad il manque quelques options, comme le niveau afin de refaire l’horizon, une fonction tellement simple et nécessaire…"
+        }
+      ]
+    },
+    {
+      "tag_code": "BIZ_Ads_Cloud_Upsell",
+      "name_zh": "开屏广告泛滥与云服务强迫推销骚扰",
+      "department": "商业化与会员运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🔴 P0 紧急阻断",
+      "mention_count": 14,
+      "mention_share_pct": 14.7,
+      "avg_issue_rating": 1.93,
+      "star_drag": -0.3588,
+      "evidences": [
+        {
+          "review_id": "INSTA_US_007",
+          "country": "US",
+          "rating": 1,
+          "date": "2026-11-28",
+          "summary_zh": "频繁弹出广告，包括云存储推销",
+          "evidence_quote": "Ads!!!. Nothing but ads in this app and now even on my Luna Ultra there’s an ad for cloud service."
+        },
+        {
+          "review_id": "INSTA_GB_002",
+          "country": "GB",
+          "rating": 2,
+          "date": "2026-11-24",
+          "summary_zh": "频繁推送云备份广告",
+          "evidence_quote": "Seems like every update is an entrance to advertise. Stop pushing cloud backup, if I say no once, I don’t want to be asked again / I’ve now also got a pop up on the camera encouraging and advertising cloud backup? No thank you! Stop!"
+        },
+        {
+          "review_id": "INSTA_GB_015",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-09-24",
+          "summary_zh": "App广告推销泛滥",
+          "evidence_quote": "The app is like spamware obsessed with selling you new stuff rather than selling something that works."
+        },
+        {
+          "review_id": "INSTA_GB_016",
+          "country": "GB",
+          "rating": 2,
+          "date": "2026-09-13",
+          "summary_zh": "App广告推销泛滥",
+          "evidence_quote": "An app full of Sales and Promo messages. You buy a camera for £500+ and find the app is full of advert notifications and promo messages to buy more products!"
+        },
+        {
+          "review_id": "INSTA_JP_001",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-11-22",
+          "summary_zh": "广告与付费入口泛滥",
+          "evidence_quote": "でもって広告とコミュニティと課金への導入ばっかり。"
+        },
+        {
+          "review_id": "INSTA_JP_007",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-10-09",
+          "summary_zh": "启动广告阻断紧急拍摄",
+          "evidence_quote": "起動すると広告画面が出てきたり、余計なワンクッションが入って「今すぐ取りたい！」に対応できない。"
+        },
+        {
+          "review_id": "INSTA_JP_009",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-09-30",
+          "summary_zh": "AI特效需先付费后使用",
+          "evidence_quote": "有料コンテンツ. 仮想通貨ダイヤモンド💎て支払い利用する有料AIエフェクトなんですが、どんな出来に仕上がるか？解らないのに先払いして使わなくてはならないのは腑に落ちます。"
+        },
+        {
+          "review_id": "INSTA_JP_011",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-09-19",
+          "summary_zh": "不必要的通知过多",
+          "evidence_quote": "中華. 兎に角、必要の無い通知が多い。だから中華製は嫌い。snsの様な機能など全く必要無いし製品の為だけの機能を持たせるべき。"
+        },
+        {
+          "review_id": "INSTA_JP_016",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-08-31",
+          "summary_zh": "云存储套餐容量不足",
+          "evidence_quote": "サブスクの2TBは少な過ぎ. インスタ360は便利ですが、サブスクの2TBは少な過ぎだと思います。"
+        },
+        {
+          "review_id": "INSTA_DE_001",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-12-03",
+          "summary_zh": "云服务推销广告频繁骚扰",
+          "evidence_quote": "I don’t want to participate in anything that the Insta360 app is trying to upsell. I’m not interested in any cloud offerings, so respect my decision and don’t throw popups in my way while I’m trying to use this app!"
+        },
+        {
+          "review_id": "INSTA_DE_009",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-10-09",
+          "summary_zh": "广告泛滥且商店与剪辑功能混杂",
+          "evidence_quote": "Was mir persönlich gar nicht gefällt ist die permanente Werbung und die mangelnde Trennung zwischen Shop und Videobearbeitung"
+        },
+        {
+          "review_id": "INSTA_DE_011",
+          "country": "DE",
+          "rating": 3,
+          "date": "2026-10-04",
+          "summary_zh": "广告弹窗骚扰频繁",
+          "evidence_quote": "Also the is spamming with advertisements which is kinda annoying"
+        },
+        {
+          "review_id": "INSTA_DE_013",
+          "country": "DE",
+          "rating": 3,
+          "date": "2026-09-26",
+          "summary_zh": "顽固的订阅广告推送",
+          "evidence_quote": "sehr hartnäckige In-App Bewerbung der größeren Abos"
+        },
+        {
+          "review_id": "INSTA_FR_020",
+          "country": "FR",
+          "rating": 4,
+          "date": "2026-07-23",
+          "summary_zh": "云服务推销通知骚扰",
+          "evidence_quote": "des notifications persistantes (en rouge lorsqu’on ne souhaite plus utiliser leur Cloud)"
+        }
+      ]
+    },
+    {
+      "tag_code": "FW_Camera_Connection",
+      "name_zh": "相机/云台蓝牙Wi-Fi连接与遥控图传断连",
+      "department": "固件连接与图传组",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🔴 P0 紧急阻断",
+      "mention_count": 11,
+      "mention_share_pct": 11.6,
+      "avg_issue_rating": 2.09,
+      "star_drag": -0.2333,
+      "evidences": [
+        {
+          "review_id": "INSTA_US_012",
+          "country": "US",
+          "rating": 3,
+          "date": "2026-11-24",
+          "summary_zh": "连接频繁断连",
+          "evidence_quote": "Lags a lot and likes dropping the connection."
+        },
+        {
+          "review_id": "INSTA_US_017",
+          "country": "US",
+          "rating": 4,
+          "date": "2026-11-20",
+          "summary_zh": "Wi-Fi连接断断续续，导致视频上传延迟",
+          "evidence_quote": "After a day of spotty connectivity, my videos all uploaded, allowing them to be edited."
+        },
+        {
+          "review_id": "INSTA_GB_012",
+          "country": "GB",
+          "rating": 4,
+          "date": "2026-10-05",
+          "summary_zh": "Wi-Fi连接慢且频繁断连",
+          "evidence_quote": "I don’t like how the camera has to connect with the units own WiFi and not my own, makes it very slow to make videos and often cuts out when making longer vids."
+        },
+        {
+          "review_id": "INSTA_GB_020",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-08-21",
+          "summary_zh": "云存储下载编辑时连接错误",
+          "evidence_quote": "Trying to download edits from x6 camera as cloud storage doesn’t allow any changes to lens, but getting cloud error even though I’m connected to camera and not the internet."
+        },
+        {
+          "review_id": "INSTA_JP_004",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-11-02",
+          "summary_zh": "远程预览画面黑屏",
+          "evidence_quote": "リモートプレビューが真っ黒になる不具合"
+        },
+        {
+          "review_id": "INSTA_JP_007",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-10-09",
+          "summary_zh": "远程连接画面黑屏",
+          "evidence_quote": "2つ前のバージョンからリモート接続してもリモート側に画面が出てこなくなった、どんどん不便になる。"
+        },
+        {
+          "review_id": "INSTA_JP_014",
+          "country": "JP",
+          "rating": 3,
+          "date": "2026-09-01",
+          "summary_zh": "相机连接后需手动切换预览",
+          "evidence_quote": "各種カメラとスマホアプリを接続した時に、プレビュー画面ではなく、ホームやアルバムのままなので、いちいちカメラボタンを押してプレビュー画面表示しないといけない。 / アプリと接続した場合、アプリ側からカメラの電源をオフをできるようにしてほしい。"
+        },
+        {
+          "review_id": "INSTA_JP_017",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-08-31",
+          "summary_zh": "相机与App连接极不稳定",
+          "evidence_quote": "アプリとカメラの接続が非常に不安定. カメラとアプリの編集機能が非常に素晴らしいので、初代insta360からずっと新機種を買い続けていますが、何年たってもアプリとカメラの接続が非常に不安定でいざ旅行に行こうと言う時に接続できなる事が頻繁に発生するので、結局使えないカメラであることに変わりはありません。"
+        },
+        {
+          "review_id": "INSTA_DE_008",
+          "country": "DE",
+          "rating": 2,
+          "date": "2026-10-13",
+          "summary_zh": "蓝牙连接频繁断连中断拍摄",
+          "evidence_quote": "Leider ist der Gibmal nur eingeschränkt nutzbar, weil die Bluetooth Verbindung zum Handy häufig abbricht. Laufende Aufnahmen (z. B. Zeitraffer, Panorama) werden dann abgebrochen."
+        },
+        {
+          "review_id": "INSTA_FR_013",
+          "country": "FR",
+          "rating": 2,
+          "date": "2026-08-22",
+          "summary_zh": "Wi-Fi连接故障无法配对",
+          "evidence_quote": "Gros problème avec le wi fi. En changeant de box je me retrouve bloqué sur ma x4 . Impossible de se connecter avec l’iPhone 17 et l’appli."
+        },
+        {
+          "review_id": "INSTA_FR_014",
+          "country": "FR",
+          "rating": 1,
+          "date": "2026-08-22",
+          "summary_zh": "无法同时使用Luna屏幕和手机回传",
+          "evidence_quote": "on ne peut pas utiliser l’écran de la Luna ultra en même tant que le téléphone en retour vidéo pire encore ont ne peut pas utilisé les touche de Control physique en retour vidéo avec le smartphone."
+        }
+      ]
+    },
+    {
+      "tag_code": "BIZ_Privacy_Permissions_Support",
+      "name_zh": "过度索取系统权限、账号登录与售后差",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🟠 P1 重点排期",
+      "mention_count": 4,
+      "mention_share_pct": 4.2,
+      "avg_issue_rating": 2.0,
+      "star_drag": -0.0816,
+      "evidences": [
+        {
+          "review_id": "INSTA_GB_017",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-09-03",
+          "summary_zh": "App无法记住登录信息",
+          "evidence_quote": "Forgets login details. App logged me out. Does not remembers my login details."
+        },
+        {
+          "review_id": "INSTA_JP_002",
+          "country": "JP",
+          "rating": 2,
+          "date": "2026-11-16",
+          "summary_zh": "过度索取系统权限",
+          "evidence_quote": "こんなに権限必要なの謎. どうしてだろう？"
+        },
+        {
+          "review_id": "INSTA_JP_017",
+          "country": "JP",
+          "rating": 1,
+          "date": "2026-08-31",
+          "summary_zh": "客服支持无效",
+          "evidence_quote": "サポートもいろいろな提案をしてくれましたが、結局は全く改善されませんでした。"
+        },
+        {
+          "review_id": "INSTA_FR_020",
+          "country": "FR",
+          "rating": 4,
+          "date": "2026-07-23",
+          "summary_zh": "客服售后敷衍推诿",
+          "evidence_quote": "J’ai beau avoir écrit plusieurs fois au support pour expliquer tel ou tel problème rencontré, jamais de réelles réponses, solutions… AUCUN service Technique !"
+        }
+      ]
+    },
+    {
+      "tag_code": "OTHER_Emerging_Issue",
+      "name_zh": "新发未归类具体痛点（开放雷达槽）",
+      "department": "待产品经理复核定类",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🔴 P0 紧急阻断",
+      "mention_count": 3,
+      "mention_share_pct": 3.2,
+      "avg_issue_rating": 1.33,
+      "star_drag": -0.0737,
+      "evidences": [
+        {
+          "review_id": "INSTA_US_013",
+          "country": "US",
+          "rating": 2,
+          "date": "2026-11-23",
+          "summary_zh": "用户认为应用需要支持双人模式",
+          "evidence_quote": "This App needs Duo support. This is EXACTLY the type of app that would benefit from Duo support"
+        },
+        {
+          "review_id": "INSTA_GB_010",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-10-28",
+          "summary_zh": "最新固件版本功能倒退",
+          "evidence_quote": "L8est update. I won’t update this to this version as it’s broken and much worse than the one I have, I prefer function to bloat"
+        },
+        {
+          "review_id": "INSTA_DE_018",
+          "country": "DE",
+          "rating": 1,
+          "date": "2026-09-07",
+          "summary_zh": "功能运行不正常",
+          "evidence_quote": "richtig funktionieren tut sie auch nicht"
+        }
+      ]
+    },
+    {
+      "tag_code": "FW_Update_Mic_Compat",
+      "name_zh": "固件升级失败与外接蓝牙麦兼容故障",
+      "department": "固件连接与图传组",
+      "track": "Track_A_Agile_Hotfix",
+      "priority_tier": "🔴 P0 紧急阻断",
+      "mention_count": 2,
+      "mention_share_pct": 2.1,
+      "avg_issue_rating": 1.5,
+      "star_drag": -0.0526,
+      "evidences": [
+        {
+          "review_id": "INSTA_GB_003",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-11-23",
+          "summary_zh": "外接蓝牙麦兼容故障",
+          "evidence_quote": "I’m using dual track audio, so I have the built in mic + a Bluetooth mic to record videos with."
+        },
+        {
+          "review_id": "INSTA_GB_009",
+          "country": "GB",
+          "rating": 2,
+          "date": "2026-10-28",
+          "summary_zh": "固件下载重复占用空间",
+          "evidence_quote": "when not enough space after downloading firmware again and again not retained downloaded firmware and it’s getting annoying to use the app.even after free up memory old download still consume memory and required to uninstall app and need to download the firmware.. why firmware download from mobile data instead of wifi? when i turn off mobile data firmware stops to download."
+        }
+      ]
+    }
+  ],
+  "track_b_hardware_prd": [
+    {
+      "tag_code": "HW_Optics_Audio_Waterproof",
+      "name_zh": "镜头画质、防水起雾与物理收音",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "priority_tier": "🔵 P2 体验打磨",
+      "mention_count": 1,
+      "mention_share_pct": 1.1,
+      "avg_issue_rating": 1.0,
+      "star_drag": -0.0211,
+      "evidences": [
+        {
+          "review_id": "INSTA_GB_010",
+          "country": "GB",
+          "rating": 1,
+          "date": "2026-10-28",
+          "summary_zh": "塑料镜头易损且影响画质",
+          "evidence_quote": "also the device is built poorly and cheaply with plastic lenses that can be easily damaged and are protected by plastic domes that reduce picture quality"
+        }
+      ]
+    }
+  ]
+}
