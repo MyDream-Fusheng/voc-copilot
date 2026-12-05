@@ -1,0 +1,236 @@
+{
+  "summary": {
+    "version": "v1.0_cascade",
+    "model": "cascade_router",
+    "overall_80": {
+      "n": 80,
+      "exact_match_count": 74,
+      "exact_match_pct": 92.5,
+      "precision_pct": 95.92,
+      "recall_pct": 94.95,
+      "f1_pct": 95.43,
+      "tp": 94,
+      "fp_over_tagged": 4,
+      "fn_missed": 5
+    },
+    "dev_50": {
+      "n": 50,
+      "exact_match_count": 48,
+      "exact_match_pct": 96.0,
+      "precision_pct": 98.31,
+      "recall_pct": 96.67,
+      "f1_pct": 97.48,
+      "tp": 58,
+      "fp_over_tagged": 1,
+      "fn_missed": 2
+    },
+    "test_30_holdout": {
+      "n": 30,
+      "exact_match_count": 26,
+      "exact_match_pct": 86.67,
+      "precision_pct": 92.31,
+      "recall_pct": 92.31,
+      "f1_pct": 92.31,
+      "tp": 36,
+      "fp_over_tagged": 3,
+      "fn_missed": 3
+    },
+    "routing_breakdown": {
+      "tier0_skipped_free": 1,
+      "tier1_light_resolved": 19,
+      "tier2_main_direct": 56,
+      "tier1_escalated_to_tier2": 4
+    },
+    "guardrail_blocked_count": 0,
+    "api_error_count": 0,
+    "wall_clock_sec": 147.07,
+    "total_cost_cny": 0.30102,
+    "commercial_fair_cost_cny": 0.31646,
+    "bad_case_count": 6
+  },
+  "bad_cases": [
+    {
+      "review_id": "PLAUD_AS_033",
+      "split": "dev",
+      "route_path": "tier1_light_resolved",
+      "rating": 3,
+      "expected_tags": [
+        "APP_Feature_Adaptation"
+      ],
+      "predicted_tags": [
+        "APP_UI_Regression"
+      ],
+      "missing_tags_fn": [
+        "APP_Feature_Adaptation"
+      ],
+      "extra_tags_fp": [
+        "APP_UI_Regression"
+      ],
+      "human_rationale": "未针对新款机型屏幕做适配优化",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_UI_Regression",
+          "is_noise": false,
+          "evidence_quote": "As said in title, tough to study conversations when not properly meant for newest technology",
+          "summary_zh": "App 未针对最新技术优化，影响对话研究"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Make iPhone Duo optimized. As said in title, tough to study conversations when not properly meant for newest technology"
+    },
+    {
+      "review_id": "PLAUD_AS_055",
+      "split": "test",
+      "route_path": "tier1_light_resolved",
+      "rating": 2,
+      "expected_tags": [
+        "NOISE_Pure_Emotion"
+      ],
+      "predicted_tags": [
+        "AI_ASR_Accuracy"
+      ],
+      "missing_tags_fn": [
+        "NOISE_Pure_Emotion"
+      ],
+      "extra_tags_fp": [
+        "AI_ASR_Accuracy"
+      ],
+      "human_rationale": "仅写Too glitchy无具体细节",
+      "ai_evidences": [
+        {
+          "tag_code": "AI_ASR_Accuracy",
+          "is_noise": false,
+          "evidence_quote": "Glitchy. To glitchy",
+          "summary_zh": "语音转文字错漏严重"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Glitchy. To glitchy"
+    },
+    {
+      "review_id": "PLAUD_AS_104",
+      "split": "dev",
+      "route_path": "tier2_main_direct",
+      "rating": 1,
+      "expected_tags": [
+        "AI_ASR_Accuracy",
+        "APP_Export_Integration"
+      ],
+      "predicted_tags": [
+        "APP_Export_Integration"
+      ],
+      "missing_tags_fn": [
+        "AI_ASR_Accuracy"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "转写拼写存疑 + 导出笔记缺失摘要且思维导图无法导出",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_Export_Integration",
+          "is_noise": false,
+          "evidence_quote": "However when you try to export the notes they do not come across as a summary and the mind map itself cannot be exported.",
+          "summary_zh": "笔记导出功能缺失"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Cannot export notes. Although I have found this device to take decent notes the spelling is questionable but understandable. However when you try to export the notes they do not come across as a summary and the mind map itself cannot be exported. If there’s a way to do this that I’m not understanding please let me know, but if it’s not easy or intuitive then people are going to have trouble with this"
+    },
+    {
+      "review_id": "PLAUD_AS_210",
+      "split": "test",
+      "route_path": "tier1_light_resolved",
+      "rating": 3,
+      "expected_tags": [
+        "APP_Feature_Adaptation"
+      ],
+      "predicted_tags": [
+        "APP_UI_Regression"
+      ],
+      "missing_tags_fn": [
+        "APP_Feature_Adaptation"
+      ],
+      "extra_tags_fp": [
+        "APP_UI_Regression"
+      ],
+      "human_rationale": "iPad端适配差不支持横屏",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_UI_Regression",
+          "is_noise": false,
+          "evidence_quote": "It needs updated for horizontal support.",
+          "summary_zh": "iPad端不支持横屏适配，需更新"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Neglected iPad. Great on phone, but the iPad port is kinda junk. It needs updated for horizontal support."
+    },
+    {
+      "review_id": "PLAUD_AS_285",
+      "split": "test",
+      "route_path": "tier2_main_direct",
+      "rating": 2,
+      "expected_tags": [
+        "APP_Export_Integration"
+      ],
+      "predicted_tags": [
+        "APP_Export_Integration",
+        "BIZ_Paywall_Pricing"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "BIZ_Paywall_Pricing"
+      ],
+      "human_rationale": "取消了一键复制完整转写稿功能",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_Export_Integration",
+          "is_noise": false,
+          "evidence_quote": "They stopped the ability to copy full transcripts.",
+          "summary_zh": "禁止复制完整转写稿"
+        },
+        {
+          "tag_code": "BIZ_Paywall_Pricing",
+          "is_noise": false,
+          "evidence_quote": "This is really annoying considering the membership price.",
+          "summary_zh": "会员价格高"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Full transcript copy. They stopped the ability to copy full transcripts.  This is really annoying considering the membership price.  There are so many of these devices out there now.  Go with something else!"
+    },
+    {
+      "review_id": "PLAUD_AS_298",
+      "split": "test",
+      "route_path": "tier2_main_direct",
+      "rating": 1,
+      "expected_tags": [
+        "BIZ_Billing_Cancel",
+        "BIZ_Customer_Support"
+      ],
+      "predicted_tags": [
+        "BIZ_Billing_Cancel"
+      ],
+      "missing_tags_fn": [
+        "BIZ_Customer_Support"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "3天免费试用当场秒扣240美元 + 客服承认试用仍拒不退款",
+      "ai_evidences": [
+        {
+          "tag_code": "BIZ_Billing_Cancel",
+          "is_noise": false,
+          "evidence_quote": "They offer a 3-day free trial, but I was charged right away $240 and when I contacted Plaud AI team they recognized I signed up for a free trail but they told me they couldn’t process a refund.",
+          "summary_zh": "试用期秒扣全年费用且拒绝退款"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Never subscribe for the free trial. They offer a 3-day free trial, but I was charged right away $240 and when I contacted Plaud AI team they recognized I signed up for a free trail but they told me they couldn’t process a refund. Money flushed down the toilet because this app is not useful for me."
+    }
+  ]
+}

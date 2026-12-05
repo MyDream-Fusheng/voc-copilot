@@ -1,0 +1,524 @@
+{
+  "summary": {
+    "version": "v0.2_round1",
+    "model": "deepseek-ai/DeepSeek-V3",
+    "overall_80": {
+      "n": 80,
+      "exact_match_count": 65,
+      "exact_match_pct": 81.25,
+      "precision_pct": 91.0,
+      "recall_pct": 91.92,
+      "f1_pct": 91.46,
+      "tp": 91,
+      "fp_over_tagged": 9,
+      "fn_missed": 8
+    },
+    "dev_50": {
+      "n": 50,
+      "exact_match_count": 41,
+      "exact_match_pct": 82.0,
+      "precision_pct": 90.16,
+      "recall_pct": 91.67,
+      "f1_pct": 90.91,
+      "tp": 55,
+      "fp_over_tagged": 6,
+      "fn_missed": 5
+    },
+    "test_30_holdout": {
+      "n": 30,
+      "exact_match_count": 24,
+      "exact_match_pct": 80.0,
+      "precision_pct": 92.31,
+      "recall_pct": 92.31,
+      "f1_pct": 92.31,
+      "tp": 36,
+      "fp_over_tagged": 3,
+      "fn_missed": 3
+    },
+    "guardrail_blocked_count": 2,
+    "api_error_count": 0,
+    "wall_clock_sec": 132.06,
+    "total_cost_cny": 0.32395,
+    "bad_case_count": 15
+  },
+  "bad_cases": [
+    {
+      "review_id": "PLAUD_AS_015",
+      "split": "dev",
+      "rating": 1,
+      "expected_tags": [
+        "AI_Speaker_Label"
+      ],
+      "predicted_tags": [
+        "AI_Speaker_Label",
+        "BIZ_Paywall_Pricing"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "BIZ_Paywall_Pricing"
+      ],
+      "human_rationale": "砍掉自动说话人标签，其他人全变Speaker 1/2/3",
+      "ai_evidences": [
+        {
+          "tag_code": "AI_Speaker_Label",
+          "is_noise": false,
+          "evidence_quote": "They removed the auto speaker labeling, which is what made the app so useful. Now it will only label you as the speaker. Everyone else is just speaker one, speaker two, speaker three.",
+          "summary_zh": "移除多人声纹自动标注功能"
+        },
+        {
+          "tag_code": "BIZ_Paywall_Pricing",
+          "is_noise": false,
+          "evidence_quote": "It's very frustrating to purchase an app with a year long subscription and to have the company remove a key feature halfway through.",
+          "summary_zh": "订阅期内砍核心功能"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "They removed the best feature. They removed the auto speaker labeling, which is what made the app so useful. Now it will only label you as the speaker. Everyone else is just speaker one, speaker two, speaker three. It's very frustrating to purchase an app with a year long subscription and to have the company remove a key feature halfway through."
+    },
+    {
+      "review_id": "PLAUD_AS_050",
+      "split": "dev",
+      "rating": 1,
+      "expected_tags": [
+        "AI_ASR_Accuracy",
+        "APP_Export_Integration"
+      ],
+      "predicted_tags": [
+        "AI_ASR_Accuracy",
+        "APP_Feature_Adaptation"
+      ],
+      "missing_tags_fn": [
+        "APP_Export_Integration"
+      ],
+      "extra_tags_fp": [
+        "APP_Feature_Adaptation"
+      ],
+      "human_rationale": "语音识别差需像机器人发音 + 无法自动同步更新日历",
+      "ai_evidences": [
+        {
+          "tag_code": "AI_ASR_Accuracy",
+          "is_noise": false,
+          "evidence_quote": "Poor recognition. It doesn’t understand what you’re saying well. You have to annunciate like a robot or many details are transcribed incorrectly.",
+          "summary_zh": "语音转写错误率高"
+        },
+        {
+          "tag_code": "APP_Feature_Adaptation",
+          "is_noise": false,
+          "evidence_quote": "Also it’s kind of pointless until it can automatically update your calendar.",
+          "summary_zh": "缺少日历自动更新功能"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Poor recognition. It doesn’t understand what you’re saying well. You have to annunciate like a robot or many details are transcribed incorrectly. I was excited but it’s pretty bad. Also it’s kind of pointless until it can automatically update your calendar."
+    },
+    {
+      "review_id": "PLAUD_AS_077",
+      "split": "test",
+      "rating": 2,
+      "expected_tags": [
+        "APP_Feature_Adaptation"
+      ],
+      "predicted_tags": [
+        "APP_Export_Integration",
+        "APP_Feature_Adaptation"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "APP_Export_Integration"
+      ],
+      "human_rationale": "不支持iPad大屏离线编辑",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_Feature_Adaptation",
+          "is_noise": false,
+          "evidence_quote": "Does not work on the iPad. The app works on the iPhone however I wanted to use is on my iPad to get a larger screen size while traveling. The app is only for the iPhone and is the same size screen as the phone on the iPad.",
+          "summary_zh": "缺少iPad大屏适配"
+        },
+        {
+          "tag_code": "APP_Export_Integration",
+          "is_noise": false,
+          "evidence_quote": "I can use the web however when traveling I do not have internet access and want to work on notes with my keyboard vs trying to type on the iPhone.",
+          "summary_zh": "离线时无法键盘输入"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Does not work on the iPad. The app works on the iPhone however I wanted to use is on my iPad to get a larger screen size while traveling. The app is only for the iPhone and is the same size screen as the phone on the iPad. I can use the web however when traveling I do not have internet access and want to work on notes with my keyboard vs trying to type on the iPhone."
+    },
+    {
+      "review_id": "PLAUD_AS_080",
+      "split": "dev",
+      "rating": 3,
+      "expected_tags": [
+        "AI_ASR_Accuracy"
+      ],
+      "predicted_tags": [
+        "AI_ASR_Accuracy",
+        "AI_Speaker_Label"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "AI_Speaker_Label"
+      ],
+      "human_rationale": "连机主姓名和常见商业词汇都转写拼错",
+      "ai_evidences": [
+        {
+          "tag_code": "AI_Speaker_Label",
+          "is_noise": false,
+          "evidence_quote": "I’ve saved 100s of calls and they can’t even get my name right, it’s not even really close.  And my name isn’t that hard.",
+          "summary_zh": "声纹识别名字错误"
+        },
+        {
+          "tag_code": "AI_ASR_Accuracy",
+          "is_noise": false,
+          "evidence_quote": "Also business when we mention them any human with 5 days of experience in my business would know the names but the software spells them wrong completely.",
+          "summary_zh": "专业术语识别错误"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Good but needs improvement. I’ve bought 3 of these devices and overall they are good.  My main complaint is the AI is so bad.  I’ve saved 100s of calls and they can’t even get my name right, it’s not even really close.  And my name isn’t that hard.  Also business when we mention them any human with 5 days of experience in my business would know the names but the software spells them wrong completely."
+    },
+    {
+      "review_id": "PLAUD_AS_084",
+      "split": "dev",
+      "rating": 1,
+      "expected_tags": [
+        "BIZ_Billing_Cancel",
+        "BIZ_Customer_Support",
+        "FW_Ecosystem_FindMy",
+        "HW_Build_Quality"
+      ],
+      "predicted_tags": [
+        "BIZ_Billing_Cancel",
+        "BIZ_Customer_Support",
+        "FW_Ecosystem_FindMy"
+      ],
+      "missing_tags_fn": [
+        "HW_Build_Quality"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "设备停录换新仍坏 + FindMy配不上 + 退订后仍连扣4次 + 纯AI客服敷衍",
+      "ai_evidences": [
+        {
+          "tag_code": "FW_Ecosystem_FindMy",
+          "is_noise": false,
+          "evidence_quote": "I could never get FindMy working on my new device.",
+          "summary_zh": "Find My 防丢配对失效"
+        },
+        {
+          "tag_code": "BIZ_Billing_Cancel",
+          "is_noise": false,
+          "evidence_quote": "I cancelled my nearly $250 per year subscription and they keep charging my card even after cancelling o their website, and then contacting support. They just now tried to charge my card again for a fourth time.",
+          "summary_zh": "退订后仍重复扣款"
+        },
+        {
+          "tag_code": "BIZ_Customer_Support",
+          "is_noise": false,
+          "evidence_quote": "Their AI has responded to this saying that they want me to write support which I have already been doing repeatedly every single time it tries to charge my card and they have not resolved it so as an update, this is still happening and it’s been many days since I posted this.",
+          "summary_zh": "AI客服敷衍缺人工"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Scam. After being a subscriber for a few months, my Plaud device stopped recording properly. Support replaced it with a device that never functioned right. I could never get FindMy working on my new device. I cancelled my nearly $250 per year subscription and they keep charging my card even after cancelling o their website, and then contacting support. They just now tried to charge my card again for a fourth time. This company seems legit until you’ve used them for a whole. Seems scammy. Be aware. (Their AI has responded to this saying that they want me to write support which I have already been doing repeatedly every single time it tries to charge my card and they have not resolved it so as an update, this is still happening and it’s been many days since I posted this. They do not have people doing any real work, shopper be aware)"
+    },
+    {
+      "review_id": "PLAUD_AS_124",
+      "split": "test",
+      "rating": 1,
+      "expected_tags": [
+        "BIZ_Billing_Cancel",
+        "BIZ_Customer_Support",
+        "BIZ_Paywall_Pricing"
+      ],
+      "predicted_tags": [
+        "BIZ_Billing_Cancel",
+        "BIZ_Paywall_Pricing"
+      ],
+      "missing_tags_fn": [
+        "BIZ_Customer_Support"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "100美元年费仍限分钟数且停订删记录 + 退订必须找客服 + 客服纯AI无真人",
+      "ai_evidences": [
+        {
+          "tag_code": "BIZ_Billing_Cancel",
+          "is_noise": false,
+          "evidence_quote": "You pay $100 per year and need customer service to cancel. HOWEVER, customer service is AI, no humans available.",
+          "summary_zh": "退订困难且客服AI敷衍"
+        },
+        {
+          "tag_code": "BIZ_Paywall_Pricing",
+          "is_noise": false,
+          "evidence_quote": "And even after you pay $100, you only have so many minutes you’re allowed to use. If you don’t continue to pay the yearly subscription, it deletes your records.",
+          "summary_zh": "订阅费高且转写时长不足"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "RUN AWAY!. Such a racket! You pay $100 per year and need customer service to cancel. HOWEVER, customer service is AI, no humans available. And even after you pay $100, you only have so many minutes you’re allowed to use. If you don’t continue to pay the yearly subscription, it deletes your records. Just go buy Dragon!"
+    },
+    {
+      "review_id": "PLAUD_AS_152",
+      "split": "dev",
+      "rating": 1,
+      "expected_tags": [
+        "APP_Feature_Adaptation"
+      ],
+      "predicted_tags": [
+        "AI_Summary_Hallucination",
+        "APP_Feature_Adaptation"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "AI_Summary_Hallucination"
+      ],
+      "human_rationale": "无法调大字号、无加粗、无深色模式等基础功能",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_Feature_Adaptation",
+          "is_noise": false,
+          "evidence_quote": "There is no way to increase the default font size, nor is there a bold option. There is no dark mode. / There is no way to get the list or task templates to work without using Ask PLAUD.",
+          "summary_zh": "无法调整字体大小和深色模式"
+        },
+        {
+          "tag_code": "AI_Summary_Hallucination",
+          "is_noise": false,
+          "evidence_quote": "Auto summaries work great, but doing something as simple as auto generating a list within a transcript is impossible!",
+          "summary_zh": "无法自动生成列表"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Mediocre Apo. The devices are great. However, the app leaves much to be desired. There is no way to increase the default font size, nor is there a bold option. There is no dark mode. There is no way to get the list or  task templates to work without using Ask PLAUD.  Auto summaries work great, but doing something as simple as auto generating a list within a transcript is impossible! This  app needs a lot of work and you developers are doing nothing!"
+    },
+    {
+      "review_id": "PLAUD_AS_162",
+      "split": "dev",
+      "rating": 1,
+      "expected_tags": [
+        "HW_Build_Quality"
+      ],
+      "predicted_tags": [],
+      "missing_tags_fn": [
+        "HW_Build_Quality"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "NotePin佩戴直接脱落遗失",
+      "ai_evidences": [],
+      "blocked_issues": [
+        {
+          "reason": "HALLUCINATION_BLOCKED",
+          "tag_code": "HW_Build_Quality",
+          "evidence_quote": "Device falls off. The Pin falls off."
+        }
+      ],
+      "api_error": null,
+      "text": "Device falls off. Money down the drain.   The Pin falls off."
+    },
+    {
+      "review_id": "PLAUD_AS_208",
+      "split": "test",
+      "rating": 3,
+      "expected_tags": [
+        "APP_Export_Integration"
+      ],
+      "predicted_tags": [
+        "APP_Export_Integration",
+        "APP_UI_Regression"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "APP_UI_Regression"
+      ],
+      "human_rationale": "发到电脑上的笔记只是干巴巴的纯文本格式",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_Export_Integration",
+          "is_noise": false,
+          "evidence_quote": "it doesn’t send good notes to your computer. It sends them as text files on your app.",
+          "summary_zh": "文件导出不便"
+        },
+        {
+          "tag_code": "APP_UI_Regression",
+          "is_noise": false,
+          "evidence_quote": "once you go to the inbox and open it, it’s very dry how it’s presented to you.",
+          "summary_zh": "界面呈现枯燥"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Good but needs improvement. So it does note really good but it doesn’t send good notes to your computer. It sends them as text files on your app. They’re great but once you go to the inbox and open it, it’s very dry how it’s presented to you."
+    },
+    {
+      "review_id": "PLAUD_AS_232",
+      "split": "dev",
+      "rating": 1,
+      "expected_tags": [
+        "NOISE_Non_Product_Issue"
+      ],
+      "predicted_tags": [
+        "BIZ_Paywall_Pricing"
+      ],
+      "missing_tags_fn": [
+        "NOISE_Non_Product_Issue"
+      ],
+      "extra_tags_fp": [
+        "BIZ_Paywall_Pricing"
+      ],
+      "human_rationale": "未买硬件路人抱怨App必须买昂贵独立硬件才能用",
+      "ai_evidences": [
+        {
+          "tag_code": "BIZ_Paywall_Pricing",
+          "is_noise": false,
+          "evidence_quote": "This app appears to require that a separate (expensive!) hardware device be purchased and then used with your iOS/iPad device. That this is the case is not particularly obvious (no doubt intended). / Unfortunately (also not apparent until they’ve got you “hooked”, you can’t test how well that functionality works…..until after you’ve signed up.",
+          "summary_zh": "售前未清晰告知需额外购买硬件"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Not what you’re likely thinking. This app appears to require that a separate (expensive!) hardware device be purchased and then used with your iOS/iPad device. That this is the case is not particularly obvious (no doubt intended). That said, it does look like perhaps audio transcripts recorded on an iPhone for example, can be imported into and then processed by the Plaud AI engine. Unfortunately (also not apparent until they’ve got you “hooked”, you can’t test how well that functionality works…..until after you’ve signed up. \n\nI for one am tired of this kind of snot-nosed tech-bro behavior. Just be fargin’ honest kids. Jesus! - a recently retired aerospace/engineering tech fellow."
+    },
+    {
+      "review_id": "PLAUD_AS_236",
+      "split": "dev",
+      "rating": 1,
+      "expected_tags": [
+        "AI_Summary_Hallucination"
+      ],
+      "predicted_tags": [
+        "AI_Summary_Hallucination",
+        "BIZ_Paywall_Pricing"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "BIZ_Paywall_Pricing"
+      ],
+      "human_rationale": "已有完整转写稿但云端无法生成摘要",
+      "ai_evidences": [
+        {
+          "tag_code": "AI_Summary_Hallucination",
+          "is_noise": false,
+          "evidence_quote": "by my 6th recording even though I have a full transcript. Plaud can’t generate a summary. I’ve tried on app and online.",
+          "summary_zh": "AI无法生成摘要"
+        },
+        {
+          "tag_code": "BIZ_Paywall_Pricing",
+          "is_noise": false,
+          "evidence_quote": "I spent too much money thinking this would be the perfect solution",
+          "summary_zh": "高价购买后功能不符预期"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Want to like it. I spent too much money thinking this would be the perfect solution and by my 6th recording even though I have a full transcript. Plaud can’t generate a summary. I’ve tried on app and online. I had to copy it and have it done by granola."
+    },
+    {
+      "review_id": "PLAUD_AS_252",
+      "split": "test",
+      "rating": 3,
+      "expected_tags": [
+        "APP_Export_Integration"
+      ],
+      "predicted_tags": [],
+      "missing_tags_fn": [
+        "APP_Export_Integration"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "缺乏简便直接打印或复制转写稿的方式",
+      "ai_evidences": [],
+      "blocked_issues": [
+        {
+          "reason": "HALLUCINATION_BLOCKED",
+          "tag_code": "APP_Export_Integration",
+          "evidence_quote": "No easy way to print transcript. There should be from a way to just print to a the printer or copy and paste it’s very cumbersome."
+        }
+      ],
+      "api_error": null,
+      "text": "No easy way to print transcript. I love this thing, but there seems no easy way to print out the . There should be from a way to just print to a the printer or copy and paste it’s very cumbersome."
+    },
+    {
+      "review_id": "PLAUD_AS_285",
+      "split": "test",
+      "rating": 2,
+      "expected_tags": [
+        "APP_Export_Integration"
+      ],
+      "predicted_tags": [
+        "APP_Export_Integration",
+        "BIZ_Paywall_Pricing"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "BIZ_Paywall_Pricing"
+      ],
+      "human_rationale": "取消了一键复制完整转写稿功能",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_Export_Integration",
+          "is_noise": false,
+          "evidence_quote": "They stopped the ability to copy full transcripts.",
+          "summary_zh": "禁止复制全文"
+        },
+        {
+          "tag_code": "BIZ_Paywall_Pricing",
+          "is_noise": false,
+          "evidence_quote": "This is really annoying considering the membership price.",
+          "summary_zh": "会员价格高"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Full transcript copy. They stopped the ability to copy full transcripts.  This is really annoying considering the membership price.  There are so many of these devices out there now.  Go with something else!"
+    },
+    {
+      "review_id": "PLAUD_AS_298",
+      "split": "test",
+      "rating": 1,
+      "expected_tags": [
+        "BIZ_Billing_Cancel",
+        "BIZ_Customer_Support"
+      ],
+      "predicted_tags": [
+        "BIZ_Billing_Cancel"
+      ],
+      "missing_tags_fn": [
+        "BIZ_Customer_Support"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "3天免费试用当场秒扣240美元 + 客服承认试用仍拒不退款",
+      "ai_evidences": [
+        {
+          "tag_code": "BIZ_Billing_Cancel",
+          "is_noise": false,
+          "evidence_quote": "They offer a 3-day free trial, but I was charged right away $240 and when I contacted Plaud AI team they recognized I signed up for a free trail but they told me they couldn’t process a refund.",
+          "summary_zh": "试用期乱扣费且拒绝退款"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Never subscribe for the free trial. They offer a 3-day free trial, but I was charged right away $240 and when I contacted Plaud AI team they recognized I signed up for a free trail but they told me they couldn’t process a refund. Money flushed down the toilet because this app is not useful for me."
+    },
+    {
+      "review_id": "PLAUD_AS_202",
+      "split": "dev",
+      "rating": 4,
+      "expected_tags": [
+        "NOISE_Non_Product_Issue"
+      ],
+      "predicted_tags": [],
+      "missing_tags_fn": [
+        "NOISE_Non_Product_Issue"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "[4星物流噪音] 产品满意，仅吐槽发货物流部门派送需改进",
+      "ai_evidences": [],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Awesome product. Their shipping dept can use some improvement ensuring product are delivered but all in all, this product is a thumbs up."
+    }
+  ]
+}

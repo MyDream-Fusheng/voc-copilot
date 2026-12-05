@@ -1,0 +1,12 @@
+# 严禁将包含真实 API 密钥的本地环境变量及编辑器历史备份上传至公开代码库
+.env
+.env.*
+!.env.example
+.history/
+.vscode/
+
+# Python 运行时缓存与本地虚拟环境
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

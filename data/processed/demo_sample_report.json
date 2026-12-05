@@ -1,0 +1,302 @@
+{
+  "product_name": "Plaud Note / NotePin（磁吸与穿戴式 AI 录音卡）",
+  "overview": {
+    "total_reviews": 14,
+    "skipped_pure_positive_5star": 3,
+    "sent_to_llm": 11,
+    "noise_excluded_count": 2,
+    "valid_reviews_count": 12,
+    "raw_avg_rating": 2.571,
+    "effective_avg_rating": 2.75,
+    "rating_uplift_clean": 0.179
+  },
+  "guardrail_audit": {
+    "blocked_hallucination_or_tag_count": 0,
+    "parse_or_api_error_count": 0,
+    "blocked_details": [],
+    "parse_error_details": [],
+    "noise_excluded_details": [
+      {
+        "review_id": "PLAUD_AS_069",
+        "rating": 1,
+        "issues": [
+          {
+            "tag_code": "NOISE_Pure_Emotion",
+            "is_noise": true,
+            "evidence_quote": "Garbage. Garbage",
+            "summary_zh": "纯情绪宣泄"
+          }
+        ]
+      },
+      {
+        "review_id": "PLAUD_AS_261",
+        "rating": 2,
+        "issues": [
+          {
+            "tag_code": "NOISE_Non_Product_Issue",
+            "is_noise": true,
+            "evidence_quote": "No record from phone. Seriously? You have to buy their device to record? I downloaded the Plaud app but there is no option to record using your iPhone mic.",
+            "summary_zh": "非购机路人误评"
+          }
+        ]
+      }
+    ]
+  },
+  "telemetry": {
+    "model_used": "deepseek-ai/DeepSeek-V3",
+    "llm_calls": 11,
+    "wall_clock_sec": 30.48,
+    "avg_ttft_sec": 3.112,
+    "total_prompt_tokens": 14926,
+    "total_completion_tokens": 1684,
+    "total_cost_cny": 0.04332
+  },
+  "track_a_agile_hotfix": [
+    {
+      "tag_code": "FW_Device_Connection",
+      "name_zh": "蓝牙连接与录音同步故障",
+      "department": "固件连接与生态组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 2,
+      "mention_share_pct": 16.7,
+      "avg_issue_rating": 1.0,
+      "star_drag": -0.6667,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_268",
+          "rating": 1,
+          "date": "2026-03-13",
+          "summary_zh": "蓝牙连接不兼容AirPods",
+          "evidence_quote": "Returning- No Bluetooth Capability. I run an online business and was looking forward to this replacing my note taking; however, it’s not compatible with AirPods."
+        },
+        {
+          "review_id": "PLAUD_AS_203",
+          "rating": 1,
+          "date": "2026-05-29",
+          "summary_zh": "蓝牙连接与快传同步故障",
+          "evidence_quote": "Не подключается. Я не могу подключить Plaud Note Pro к приложению. Устройство включено, QR-код отображается, но приложение постоянно выдает: «Network unstable – Connection lost. Please try again.» Проблема возникает на разных телефонах, аккаунтах и сетях, включая iOS и Android. Я пробовал(а) все стандартные шаги поддержки: перезагрузку телефонов и приложения, смену сети, проверку Bluetooth и разрешений — ничего не помогает."
+        }
+      ]
+    },
+    {
+      "tag_code": "AI_Speaker_Label",
+      "name_zh": "多人说话人区分缺失或错乱",
+      "department": "AI 语音与大模型组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 2,
+      "mention_share_pct": 16.7,
+      "avg_issue_rating": 2.0,
+      "star_drag": -0.25,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_009",
+          "rating": 1,
+          "date": "2026-11-19",
+          "summary_zh": "移除持久声纹自动标人名功能",
+          "evidence_quote": "Claude removed their best feature - persistent speaker labeling. Claude’s persistent speaker labeling which allowed me to label a speaker once and forever have that speaker labeled in my notes has been removed."
+        },
+        {
+          "review_id": "PLAUD_AS_263",
+          "rating": 3,
+          "date": "2026-03-20",
+          "summary_zh": "多人对话时说话人混淆",
+          "evidence_quote": "Sucede que cuando hablas de forma técnicas o hay más de dos personas hablando se va a confundir se confunde y no sabe quién es la otra persona"
+        }
+      ]
+    },
+    {
+      "tag_code": "AI_Summary_Hallucination",
+      "name_zh": "AI 编造内容、漏重点或生成卡死",
+      "department": "AI 语音与大模型组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 2,
+      "mention_share_pct": 16.7,
+      "avg_issue_rating": 3.0,
+      "star_drag": -0.2222,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_223",
+          "rating": 3,
+          "date": "2026-05-14",
+          "summary_zh": "AI静音段无中生有捏造事实",
+          "evidence_quote": "For instance one auto generated note highlighted that someone couldn’t swim and made that a primary part of the note. Not only was this not mentioned on the call, when listening back at the time stamp there was complete silence."
+        },
+        {
+          "review_id": "PLAUD_AS_204",
+          "rating": 3,
+          "date": "2026-05-29",
+          "summary_zh": "韩语错误导致AI摘要幻觉",
+          "evidence_quote": "요약시 잘못 인시된 한국어로인해 AI가 엉뚱한 요약을 하는 경우가 있네요"
+        }
+      ]
+    },
+    {
+      "tag_code": "BIZ_Paywall_Pricing",
+      "name_zh": "额外订阅收费贵与转写时长不足",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 2,
+      "mention_share_pct": 16.7,
+      "avg_issue_rating": 2.0,
+      "star_drag": -0.2222,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_009",
+          "rating": 1,
+          "date": "2026-11-19",
+          "summary_zh": "因功能移除计划退订服务",
+          "evidence_quote": "Needless to say I’ll be canceling my service and finding a replacement."
+        },
+        {
+          "review_id": "PLAUD_AS_204",
+          "rating": 3,
+          "date": "2026-05-29",
+          "summary_zh": "每月300分钟转写时长不足",
+          "evidence_quote": "매달 300분은 부족. 성능은 대만족입니다 다만 전사및 요약시 기본 제공시간은 불만족입니다"
+        }
+      ]
+    },
+    {
+      "tag_code": "APP_Export_Integration",
+      "name_zh": "文件导出不便与外部软件集成失效",
+      "department": "客户端交互与工作流组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 1,
+      "mention_share_pct": 8.3,
+      "avg_issue_rating": 1.0,
+      "star_drag": -0.1667,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_083",
+          "rating": 1,
+          "date": "2026-09-17",
+          "summary_zh": "转写稿管理笨拙难用",
+          "evidence_quote": "Transcript management is clunky at best. It’s difficult extrapolating the data I need."
+        }
+      ]
+    },
+    {
+      "tag_code": "AI_ASR_Accuracy",
+      "name_zh": "语音转文字错漏与乱码",
+      "department": "AI 语音与大模型组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 2,
+      "mention_share_pct": 16.7,
+      "avg_issue_rating": 3.0,
+      "star_drag": -0.1389,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_204",
+          "rating": 3,
+          "date": "2026-05-29",
+          "summary_zh": "韩语识别准确率不足",
+          "evidence_quote": "한국어 인식은 아직 부족하네요 그래도 전사된 내용을 보면 이해는 가능합니다"
+        },
+        {
+          "review_id": "PLAUD_AS_263",
+          "rating": 3,
+          "date": "2026-03-20",
+          "summary_zh": "技术术语识别困难",
+          "evidence_quote": "Sucede que cuando hablas de forma técnicas o hay más de dos personas hablando se va a confundir se confunde y no sabe quién es la otra persona"
+        }
+      ]
+    },
+    {
+      "tag_code": "FW_Ecosystem_FindMy",
+      "name_zh": "Find My 防丢配对失效",
+      "department": "固件连接与生态组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 1,
+      "mention_share_pct": 8.3,
+      "avg_issue_rating": 1.0,
+      "star_drag": -0.1111,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_084",
+          "rating": 1,
+          "date": "2026-09-16",
+          "summary_zh": "Find My 防丢功能无法配对",
+          "evidence_quote": "I could never get FindMy working on my new device."
+        }
+      ]
+    },
+    {
+      "tag_code": "BIZ_Billing_Cancel",
+      "name_zh": "试用期乱扣费与退订困难",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 1,
+      "mention_share_pct": 8.3,
+      "avg_issue_rating": 1.0,
+      "star_drag": -0.1111,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_084",
+          "rating": 1,
+          "date": "2026-09-16",
+          "summary_zh": "退订后仍多次重复扣款",
+          "evidence_quote": "I cancelled my nearly $250 per year subscription and they keep charging my card even after cancelling o their website, and then contacting support. They just now tried to charge my card again for a fourth time."
+        }
+      ]
+    },
+    {
+      "tag_code": "BIZ_Customer_Support",
+      "name_zh": "AI 客服敷衍缺人工与售后差",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 1,
+      "mention_share_pct": 8.3,
+      "avg_issue_rating": 1.0,
+      "star_drag": -0.1111,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_084",
+          "rating": 1,
+          "date": "2026-09-16",
+          "summary_zh": "纯AI客服敷衍不解决问题",
+          "evidence_quote": "Their AI has responded to this saying that they want me to write support which I have already been doing repeatedly every single time it tries to charge my card and they have not resolved it so as an update, this is still happening and it’s been many days since I posted this. They do not have people doing any real work, shopper be aware"
+        }
+      ]
+    },
+    {
+      "tag_code": "APP_Feature_Adaptation",
+      "name_zh": "多端适配与深色模式等功能缺失",
+      "department": "客户端交互与工作流组",
+      "track": "Track_A_Agile_Hotfix",
+      "mention_count": 1,
+      "mention_share_pct": 8.3,
+      "avg_issue_rating": 4.0,
+      "star_drag": -0.0833,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_168",
+          "rating": 4,
+          "date": "2026-07-08",
+          "summary_zh": "缺少深色模式",
+          "evidence_quote": "Needs Dark Mode."
+        }
+      ]
+    }
+  ],
+  "track_b_hardware_prd": [
+    {
+      "tag_code": "HW_Battery_Power",
+      "name_zh": "电池续航短与充电故障",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "mention_count": 1,
+      "mention_share_pct": 8.3,
+      "avg_issue_rating": 1.0,
+      "star_drag": -0.1667,
+      "evidences": [
+        {
+          "review_id": "PLAUD_AS_083",
+          "rating": 1,
+          "date": "2026-09-17",
+          "summary_zh": "设备无法充电",
+          "evidence_quote": "My device no longer supports a charge either."
+        }
+      ]
+    }
+  ]
+}

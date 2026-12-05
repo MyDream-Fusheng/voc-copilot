@@ -1,0 +1,899 @@
+[
+  {
+    "review_id": "PLAUD_AS_002",
+    "rating": 1,
+    "date": "2026-12-02",
+    "text": "New Update Unnecessarily Complicated. The wholesale refresh of the app on 12/1/2026 made what was a beautiful and very user friendly app, unnecessarily complex with no added features or capability. The hardware is great, but overnight the user experience has plummeted",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "12月App大改版变复杂，明确夸硬件好",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_009",
+    "rating": 1,
+    "date": "2026-11-19",
+    "text": "Claude removed their best feature - persistent speaker labeling. Claude’s persistent speaker labeling which allowed me to label a speaker once and forever have that speaker labeled in my notes has been removed. \n\nThis was one of Plaud’s best features and saved me a ton of time so I don’t have to label 10 speakers in every recording. \n\nNow I have to label all 10 speakers in multiple meetings every day. Not a cool move after I bought hardware specifically to use within this capability. \n\nNeedless to say I’ll be canceling my service and finding a replacement.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "移除持久声纹自动标说话人；结尾退订属结果气话而非嫌贵",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_010",
+    "rating": 1,
+    "date": "2026-11-19",
+    "text": "Unfortunately has become nearly useless. Ever since Plaud made a decision to stop auto labeling speakers, its whole functionality and quality has significantly worsened to be worse than just putting audio into a separate transcribe and summarize workflow. Truly a shame since it used to work so well.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "停止自动标说话人导致产品几乎无用",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_013",
+    "rating": 1,
+    "date": "2026-11-18",
+    "text": "Update messed everything up. I had all my prompt set up perfectly and the update wiped everything and I can find them",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "App更新清空用户设好的自定义Prompt",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_015",
+    "rating": 1,
+    "date": "2026-11-16",
+    "text": "They removed the best feature. They removed the auto speaker labeling, which is what made the app so useful. Now it will only label you as the speaker. Everyone else is just speaker one, speaker two, speaker three. It's very frustrating to purchase an app with a year long subscription and to have the company remove a key feature halfway through.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "砍掉自动说话人标签，其他人全变Speaker 1/2/3",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_020",
+    "rating": 1,
+    "date": "2026-11-12",
+    "text": "Great, until core speaker auto-labeling removed. I’ve depended on Plaud as a manager and designer in my field for more than a year. It’s been great at helping me stay on top of who said what in meetings, but after making the 4.0 upgrade, I genuinely regret renewing my membership.\n\nPlaud removed auto-speaker labeling. They stripped hundreds of my meeting notes and transcripts of names. What used to be automatic now requires significant manual effort on my part. I’m in back-to-back calls most of the day — so there’s no time to add labels myself.\n\nWhat used to seem like a simple, high-value UX has taken a clear step backwards.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "4.0升级移除自动说话人识别并抹掉历史人名",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_021",
+    "rating": 1,
+    "date": "2026-11-11",
+    "text": "Ouch. You purposely make it hard to use other models by adding friction",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing"
+    ],
+    "human_rationale": "故意增加摩擦阻碍使用其他外部模型",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_024",
+    "rating": 2,
+    "date": "2026-11-06",
+    "text": "Um why?. You are doing too much. The old app was fine. Good even. No need to change it or whatever you’ve done now. I was using it what more do you want",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "旧版App很好，新版过度改版难用",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_028",
+    "rating": 1,
+    "date": "2026-11-06",
+    "text": "Overcharged. I had recently signed up for your $99 plan and had to pay over $200 to get this one single transcript. I’m not happy.",
+    "expected_tags": [
+      "BIZ_Billing_Cancel"
+    ],
+    "human_rationale": "签了99美元套餐却被超额扣款超200美元",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_029",
+    "rating": 2,
+    "date": "2026-11-05",
+    "text": "Not so great. Just a heads-up for anyone considering Plaud: there is now a very large Google Calendar integration bar at the top of the app, with no option to hide or remove it. If you don’t use Google Calendar, you may want to consider a different solution.\n\nUnfortunately, Plaud also seems to be ignoring feedback from the community that helped make it successful. It’s disappointing to see a company move in this direction rather than listen to the users who supported it from the beginning.",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "首页顶部强塞无法关闭的Google日历横幅",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_030",
+    "rating": 3,
+    "date": "2026-11-03",
+    "text": "Was amazing, currently needs improvement. Overall, the Plaud system is amazing. What I don’t understand is why they decided to remove identify other speakers. It’s such a massive regression. Identifying speakers is pretty much the #1 quality of life function. They used to do it. Now they don’t, and they STRIPPED identified voices from existing transcripts. So -2 stars from me.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "移除识别其他说话人并清掉已有声纹",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_033",
+    "rating": 3,
+    "date": "2026-11-02",
+    "text": "Make iPhone Duo optimized. As said in title, tough to study conversations when not properly meant for newest technology",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "未针对新款机型屏幕做适配优化",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_034",
+    "rating": 3,
+    "date": "2026-11-01",
+    "text": "Not made for iPad. This app is not suitable for IPad. Does not fit the bigger screen. Other than that it’s great",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "App未适配iPad大屏",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_039",
+    "rating": 1,
+    "date": "2026-10-24",
+    "text": "No auto speaker labeling. They’ve removed the auto speaker labeling in the software. No good.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "软件移除自动说话人标签",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_042",
+    "rating": 3,
+    "date": "2026-10-22",
+    "text": "Good but needs work. This is a great device. but could definitely benefit from a few more features. Please give us the ability to rename an audio file when we have it open and are listening to it. Secondly, give us a badge on the app that lets us know that recording is still going on. It's easy to forget that recording is going on, and while we are using our phones, we're not looking at the back to see the light on the device.",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "播放时无法重命名音频文件且缺录音中状态提示",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_043",
+    "rating": 2,
+    "date": "2026-10-22",
+    "text": "From great to worse. Ugh why did they do this? The app went from simple intuitive and easy to use to complex confusing and completely not intuitive.  Its so cumbersome  that they have to give you a “walk-through” so you know what the heck is going on with it and I’m still confused. Make a simple mode.  Sometimes less is a lot more.",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "App从简单直观改成复杂反直觉",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_044",
+    "rating": 1,
+    "date": "2026-10-22",
+    "text": "Expiring logins = 1 star. Any app that expires logins get a 1 star from me. There is no worst experience than having to log in again when you pull out the app having to use it, and then find out you got logged out for NO GOOD REASON.",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "App无故频繁登录过期踢出账号",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_048",
+    "rating": 2,
+    "date": "2026-10-17",
+    "text": "PLAUD AI NOTE PRO. Excessive COST!!, I bought the Unlimited transcription and they INSIST I HAVE TO CHANGE MY SUBSCRIPTION FOR OTHER ONE MORE EXPENSIVE!!!,  Be  careful!!",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing"
+    ],
+    "human_rationale": "买了无限转写仍被要求升级更昂贵订阅",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_050",
+    "rating": 1,
+    "date": "2026-10-17",
+    "text": "Poor recognition. It doesn’t understand what you’re saying well. You have to annunciate like a robot or many details are transcribed incorrectly. I was excited but it’s pretty bad. Also it’s kind of pointless until it can automatically update your calendar.",
+    "expected_tags": [
+      "AI_ASR_Accuracy",
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "语音识别差需像机器人发音 + 无法自动同步更新日历",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_053",
+    "rating": 1,
+    "date": "2026-10-14",
+    "text": "Still CLUNKY. This is my second time spending money on Plaud \n\nThe first time was about six months ago\n\nI don’t think it’s ready for primetime this time either",
+    "expected_tags": [
+      "NOISE_Pure_Emotion"
+    ],
+    "human_rationale": "仅笼统抱怨Still clunky未准备好，无具体可归因事实",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_055",
+    "rating": 2,
+    "date": "2026-10-14",
+    "text": "Glitchy. To glitchy",
+    "expected_tags": [
+      "NOISE_Pure_Emotion"
+    ],
+    "human_rationale": "仅写Too glitchy无具体细节",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_056",
+    "rating": 3,
+    "date": "2026-10-13",
+    "text": "Irritated. I’m not sure on what algorithm this thing works, but it seems selective in terms of the actual output. So a lengthy discussion might be summarized, and I use the expanded summary where much is left out and I end up having to try to remember what we said to fill it in. Then the most irritating part of all is that it forgets who is speaking. So more often than not it confuses me, the leader of the meeting with the person with whom I’m conversing. That is hugely problematic.\n\nI do suggest that you add in a mechanism such that Plaud recognizes my voice and the  voices of other participants. I do try at the beginning of the meeting to state who is in the room in the hope and expectation that it’ll remember who is saying what?\n\nI’m beginning to wonder if there’s not another AI product that I can use.\n\nI’m very happy for someone to contact me to discuss if that is on the table",
+    "expected_tags": [
+      "AI_Summary_Hallucination",
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "长摘要严重漏内容 + 混淆会议主持人与对话者",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_057",
+    "rating": 1,
+    "date": "2026-10-13",
+    "text": "Taking away features. Without notice they have taken away one of the most valuable features of the application- the automatic labeling of speakers.  Clearly they don’t care about users have trusted them to be a great source of meeting notes.  Look for another more reliable and honest option.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "未经通知砍掉自动标说话人核心功能",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_059",
+    "rating": 2,
+    "date": "2026-10-10",
+    "text": "Paid a lot… for another pay wall. That’s all I have to say, it’s disrespectful to your customers. I was one of the first participants in your kickstarter. I’m disappointed.",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing"
+    ],
+    "human_rationale": "众筹老用户不满花高价买硬件后又设付费墙",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_062",
+    "rating": 2,
+    "date": "2026-10-08",
+    "text": "Customer Service. This is great when it connects, but trying to get real human support is frustrating when it doesn’t connect.  The chat doesn’t give enough help.  Also would be nice to tell it some of things you want out of recording.  Although it’s notes are pretty thorough.  But when you can’t connect it’s all moot.",
+    "expected_tags": [
+      "FW_Device_Connection",
+      "BIZ_Customer_Support"
+    ],
+    "human_rationale": "设备连不上手机 + 聊天机器人客服无用找不到真人",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_063",
+    "rating": 3,
+    "date": "2026-10-06",
+    "text": "App great, battery sucks. Wish I would have known the fully charged battery only lasts an hour. So much for summarizing conferences and classes…",
+    "expected_tags": [
+      "HW_Battery_Power"
+    ],
+    "human_rationale": "App很好但满电续航仅撑1小时",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_067",
+    "rating": 1,
+    "date": "2026-10-03",
+    "text": "$29/mo and No outlook integration. To really record a normal amount of meetings you need to have the 29/mo plan. But more frustrating is your meetings will not get auto labeled because there is no integration with outlook.",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing",
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "正常开会需29美元高月费 + 缺少Outlook日历集成",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_068",
+    "rating": 1,
+    "date": "2026-10-03",
+    "text": "Too Much. Too Much Expensive in buying the device and subscription and NOT flexible to get your need covered",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing"
+    ],
+    "human_rationale": "硬件加订阅太贵且套餐不灵活",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_069",
+    "rating": 1,
+    "date": "2026-10-02",
+    "text": "Garbage. Garbage",
+    "expected_tags": [
+      "NOISE_Pure_Emotion"
+    ],
+    "human_rationale": "纯骂街Garbage无任何信息",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_070",
+    "rating": 1,
+    "date": "2026-10-01",
+    "text": "Subscription Required. Why can I not move transcripts from my device to another device by wire? Why am I forced to pay another 230 a year to use the thing I purchased? I am going to try the free trial and then take this back. I could buy a transcription device that does not require a third party. We all have AI that can summarize a transcript in 2026. This is duplicative and quite frankly, a rip off. It sucks that we cannot buy things without being put into subscription hell these days.",
+    "expected_tags": [
+      "APP_Export_Integration",
+      "BIZ_Paywall_Pricing"
+    ],
+    "human_rationale": "不能用数据线导出转写稿 + 强制每年交230美元订阅",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_075",
+    "rating": 1,
+    "date": "2026-09-29",
+    "text": "Paid plan minutes run out too fast. After a year of using the PLAUD Note, I can say the device itself is good, but the subscription model ruins the experience.\nI bought the hardware and pay for a subscription, yet the included transcription minutes run out very quickly. After 12 months, I still have to constantly watch my remaining balance instead of just using the product I paid for.\nFor someone who invested in both the device and a paid plan, the allowance feels too limited and seems designed to push you toward the Unlimited plan. Support was polite, but couldn't address the core issue, which is the subscription structure.\nI don't recommend it unless they fix the subscription.",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing"
+    ],
+    "human_rationale": "硬件好但付费套餐转写分钟数消耗过快不够用",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_077",
+    "rating": 2,
+    "date": "2026-09-26",
+    "text": "Does not work on the iPad. The app works on the iPhone however I wanted to use is on my iPad to get a larger screen size while traveling. The app is only for the iPhone and is the same size screen as the phone on the iPad. I can use the web however when traveling I do not have internet access and want to work on notes with my keyboard vs trying to type on the iPhone.",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "不支持iPad大屏离线编辑",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_080",
+    "rating": 3,
+    "date": "2026-09-21",
+    "text": "Good but needs improvement. I’ve bought 3 of these devices and overall they are good.  My main complaint is the AI is so bad.  I’ve saved 100s of calls and they can’t even get my name right, it’s not even really close.  And my name isn’t that hard.  Also business when we mention them any human with 5 days of experience in my business would know the names but the software spells them wrong completely.",
+    "expected_tags": [
+      "AI_ASR_Accuracy"
+    ],
+    "human_rationale": "连机主姓名和常见商业词汇都转写拼错",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_081",
+    "rating": 1,
+    "date": "2026-09-19",
+    "text": "lol. The AI inside of this thing or whatever the hell is going on just fabricate things that never happened and then transcribes them like they did. Do not buy this.",
+    "expected_tags": [
+      "AI_Summary_Hallucination"
+    ],
+    "human_rationale": "AI凭空捏造从未发生的事并写进转写稿",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_083",
+    "rating": 1,
+    "date": "2026-09-17",
+    "text": "Wanted to love this. Transcript management is clunky at best. It’s difficult extrapolating the data I need. My device no longer supports a charge either. Sending it back and will likely switch to Granola AI.",
+    "expected_tags": [
+      "APP_Export_Integration",
+      "HW_Battery_Power"
+    ],
+    "human_rationale": "转写管理难提取数据 + 设备彻底无法充电",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_084",
+    "rating": 1,
+    "date": "2026-09-16",
+    "text": "Scam. After being a subscriber for a few months, my Plaud device stopped recording properly. Support replaced it with a device that never functioned right. I could never get FindMy working on my new device. I cancelled my nearly $250 per year subscription and they keep charging my card even after cancelling o their website, and then contacting support. They just now tried to charge my card again for a fourth time. This company seems legit until you’ve used them for a whole. Seems scammy. Be aware. (Their AI has responded to this saying that they want me to write support which I have already been doing repeatedly every single time it tries to charge my card and they have not resolved it so as an update, this is still happening and it’s been many days since I posted this. They do not have people doing any real work, shopper be aware)",
+    "expected_tags": [
+      "HW_Build_Quality",
+      "FW_Ecosystem_FindMy",
+      "BIZ_Billing_Cancel",
+      "BIZ_Customer_Support"
+    ],
+    "human_rationale": "设备停录换新仍坏 + FindMy配不上 + 退订后仍连扣4次 + 纯AI客服敷衍",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_096",
+    "rating": 2,
+    "date": "2026-09-04",
+    "text": "Export options lacking. it's difficult to get usable material out of the app. For instance, I can't print a PDF, but more, PDFs need to be assembled from various parts like transcriptions and memory maps. They aren't one, nicely formatted PDF! There are visual UI bugs.. it's pretty rough. And even if I don't want to use the Plaud cloud services, I need an account to use the app.",
+    "expected_tags": [
+      "APP_Export_Integration",
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "PDF无法整合成单份排版文档且强绑云账号 + 界面存在UI Bug",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_104",
+    "rating": 1,
+    "date": "2026-08-29",
+    "text": "Cannot export notes. Although I have found this device to take decent notes the spelling is questionable but understandable. However when you try to export the notes they do not come across as a summary and the mind map itself cannot be exported. If there’s a way to do this that I’m not understanding please let me know, but if it’s not easy or intuitive then people are going to have trouble with this",
+    "expected_tags": [
+      "AI_ASR_Accuracy",
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "转写拼写存疑 + 导出笔记缺失摘要且思维导图无法导出",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_114",
+    "rating": 1,
+    "date": "2026-08-23",
+    "text": "No Easy Way to Cancel Service. It took over a 12 emails to cancel this service. Avoid this service.",
+    "expected_tags": [
+      "BIZ_Billing_Cancel"
+    ],
+    "human_rationale": "发了超12封邮件才成功退订",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_115",
+    "rating": 1,
+    "date": "2026-08-22",
+    "text": "Loses Sync Constantly. This device constantly is losing sync with my Apple iPhone 17 Pro Max. I spend more time syncing it back to my phone that I do actually using it. It’s a piece of junk.",
+    "expected_tags": [
+      "FW_Device_Connection"
+    ],
+    "human_rationale": "与iPhone 17 Pro Max频繁断开同步",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_124",
+    "rating": 1,
+    "date": "2026-08-12",
+    "text": "RUN AWAY!. Such a racket! You pay $100 per year and need customer service to cancel. HOWEVER, customer service is AI, no humans available. And even after you pay $100, you only have so many minutes you’re allowed to use. If you don’t continue to pay the yearly subscription, it deletes your records. Just go buy Dragon!",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing",
+      "BIZ_Billing_Cancel",
+      "BIZ_Customer_Support"
+    ],
+    "human_rationale": "100美元年费仍限分钟数且停订删记录 + 退订必须找客服 + 客服纯AI无真人",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_141",
+    "rating": 1,
+    "date": "2026-07-30",
+    "text": "Stop Running App. I list my data. Can’t find my account",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "丢失数据且找不到账号",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_148",
+    "rating": 1,
+    "date": "2026-07-28",
+    "text": "Great info…if you can get it off your phone. This has turned into more trouble than it’s worth. If you can’t access the information on your desktop the tool is useless for many people. It should be seamless from your iPhone to your laptop. It’s not.",
+    "expected_tags": [
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "难以从iPhone顺畅流转访问到笔记本电脑",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_149",
+    "rating": 1,
+    "date": "2026-07-27",
+    "text": "Used to be a wonderful user interface until they updated the user interface and basically bricked it. Used to be a wonderful user interface until they updated the user interface and basically bricked it making the whole entire process cumbersome and unusable through with more confusion, some time in June 2006 I updated the app and now my devices are basically bricked! What have you guys done to your beautiful user interface? Add an option as to switch back to Classic , please!",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "更新UI界面后极难用求切回旧版Classic界面",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_152",
+    "rating": 1,
+    "date": "2026-07-21",
+    "text": "Mediocre Apo. The devices are great. However, the app leaves much to be desired. There is no way to increase the default font size, nor is there a bold option. There is no dark mode. There is no way to get the list or  task templates to work without using Ask PLAUD.  Auto summaries work great, but doing something as simple as auto generating a list within a transcript is impossible! This  app needs a lot of work and you developers are doing nothing!",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "无法调大字号、无加粗、无深色模式等基础功能",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_154",
+    "rating": 1,
+    "date": "2026-07-20",
+    "text": "Poor instructions for transferring notes to desktop.. Poor instructions for transferring notes to desktop.",
+    "expected_tags": [
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "传输笔记到桌面电脑流程指引差",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_155",
+    "rating": 1,
+    "date": "2026-07-18",
+    "text": "Evil cancellation process. They make it impossible to cancel.  Make sure you use a temp card.  Because it’s been so hard to stop trying to charge me.  Luckily I canceled my card or another 280 would get charged",
+    "expected_tags": [
+      "BIZ_Billing_Cancel"
+    ],
+    "human_rationale": "退订极其困难被迫注销银行卡防扣280美元",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_156",
+    "rating": 1,
+    "date": "2026-07-18",
+    "text": "The update is not good at all. Not user friendly, the previous version was way better.",
+    "expected_tags": [
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "新版更新不友好不如旧版",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_158",
+    "rating": 1,
+    "date": "2026-07-14",
+    "text": "Auto flow emails stopped working. Great app but as of July 2nd, autoflow emails will not work. Please fix ASAP!!!",
+    "expected_tags": [
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "Autoflow自动发邮件功能失效",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_161",
+    "rating": 1,
+    "date": "2026-07-13",
+    "text": "Fails at basic speaker identification. If you need a voice note recorder for your personal memos throughout the day I’m sure it’s fine.\n\nBut with speaker labeling being a key priority for me, this device falls completely flat. Cannot identify speakers at all, even when I’m speaking to someone on a phone call with a much different voice than mine.",
+    "expected_tags": [
+      "AI_Speaker_Label"
+    ],
+    "human_rationale": "基本说话人识别失败，电话里不同声音都分不清",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_162",
+    "rating": 1,
+    "date": "2026-07-11",
+    "text": "Device falls off. Money down the drain.   The Pin falls off.",
+    "expected_tags": [
+      "HW_Build_Quality"
+    ],
+    "human_rationale": "NotePin佩戴直接脱落遗失",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_163",
+    "rating": 2,
+    "date": "2026-07-10",
+    "text": "Difficult to get information, sometimes inaccurate. Sometimes Plaud doesn’t duplicate what the person on the other side of the line says and changes some words and sometimes phrases. Also, it’s very difficult to find my account information, like my plan",
+    "expected_tags": [
+      "AI_ASR_Accuracy",
+      "APP_UI_Regression"
+    ],
+    "human_rationale": "漏转或改错电话对谈词句 + 很难在App内找到账户套餐信息",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_181",
+    "rating": 1,
+    "date": "2026-06-17",
+    "text": "Weird characters/foreign letters in transcript. Very odd inclusions of foreign letters/ characters in transcripts",
+    "expected_tags": [
+      "AI_ASR_Accuracy"
+    ],
+    "human_rationale": "转写稿莫名混入奇怪外文乱码字符",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_203",
+    "rating": 1,
+    "date": "2026-05-29",
+    "text": "Не подключается. Я не могу подключить Plaud Note Pro к приложению. Устройство включено, QR-код отображается, но приложение постоянно выдает:\n\n«Network unstable – Connection lost. Please try again.»\n\nПроблема возникает на разных телефонах, аккаунтах и сетях, включая iOS и Android. Я пробовал(а) все стандартные шаги поддержки: перезагрузку телефонов и приложения, смену сети, проверку Bluetooth и разрешений — ничего не помогает.",
+    "expected_tags": [
+      "FW_Device_Connection"
+    ],
+    "human_rationale": "[俄语] Note Pro扫码一直报Network unstable连不上App",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_204",
+    "rating": 3,
+    "date": "2026-05-29",
+    "text": "성능은 만족,매달 300분은 부족. 성능은 대만족입니다 다만 전사및 요약시 기본 제공시간은 불만족입니다 그리고 한국어 인식은 아직 부족하네요 그래도 전사된 내용을 보면 이해는 가능합니다 그러나 요약시 잘못 인시된 한국어로인해 AI가 엉뚱한 요약을 하는 경우가 있네요",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing",
+      "AI_ASR_Accuracy",
+      "AI_Summary_Hallucination"
+    ],
+    "human_rationale": "[韩语] 每月300分钟不够 + 韩语识别差 + 误识别导致摘要乱编",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_207",
+    "rating": 1,
+    "date": "2026-05-27",
+    "text": "Doesn’t work. Had plaud for some time and even after updated plaud only works when plugged into a usb not connected to anything.  Will connect and work.  As soon as unplugged it disconnects.  Extremely frustrating \n\nHad to find other options",
+    "expected_tags": [
+      "HW_Battery_Power"
+    ],
+    "human_rationale": "必须插USB线才工作，拔线立刻断电失联",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_208",
+    "rating": 3,
+    "date": "2026-05-26",
+    "text": "Good but needs improvement. So it does note really good but it doesn’t send good notes to your computer. It sends them as text files on your app. They’re great but once you go to the inbox and open it, it’s very dry how it’s presented to you.",
+    "expected_tags": [
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "发到电脑上的笔记只是干巴巴的纯文本格式",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_210",
+    "rating": 3,
+    "date": "2026-05-21",
+    "text": "Neglected iPad. Great on phone, but the iPad port is kinda junk. It needs updated for horizontal support.",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "iPad端适配差不支持横屏",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_216",
+    "rating": 3,
+    "date": "2026-05-19",
+    "text": "Great product, but seriously lacks accessibility for the Blind. I absolutely love this device. Don’t like the app as much as I like the device. Why? Because I am a Blind iPhone user using voiceover and this app is terrible with voiceover. All I can do is get the transcript and send it to another LLM because the built-in features are inaccessible to those of us that are using voiceover. Pretty please with sugar on top, respect us as consumers, many of us are using this device in spite of its shortcomings. However, it is getting a little frustrating whenever you come up with really cool features that we can’t use. I hope that this does not fall on deaf ears. This is definitely something that I use each and every day as a busy executive. I was disappointed when I found that the app was so inaccessible, but the device is just amazing. Please please fix the app for us Blind folks.\n\nUpdate after developer response:\n\nTo PLAUD’s credit, the company did respond directly to my accessibility concerns and stated that they have forwarded the issues to their technical team for consideration in future enhancements. I appreciate that response and hope it leads to real improvements because this product has huge potential for blind and low vision professionals.\n\nThat said, the accessibility issues are still very real today.\n\nThe hardware itself is fairly usable because of the physical controls and simple recording workflow, but the iOS app still has problems with unlabeled buttons, visual-first features like mind maps, inconsistent VoiceOver navigation, and areas where important status information is not exposed accessibly.\n\nFor blind users, this is not just a “nice to have.” The entire value of a product like this depends on being able to independently:\n- Start and manage recordings\n- Generate transcripts\n- Navigate summaries\n- Export and share content\n- Understand recording and sync status\n- Use AI features without relying on sighted assistance\n\nI would strongly encourage other blind and low vision users to leave honest reviews and contact the developer directly. Companies often underestimate how many blind professionals, students, podcasters, attorneys, executives, and content creators are using products like this unless the community speaks up visibly and consistently.\n\nThere is a real opportunity here for PLAUD to become one of the most accessibility-friendly AI recording platforms on the market, but that will only happen if accessibility is treated as a core product feature rather than an afterthought.",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "缺乏盲人VoiceOver无障碍适配，按钮无标签",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_218",
+    "rating": 1,
+    "date": "2026-05-16",
+    "text": "$189 for the device + fee = returning to store. Just purchased this device and had no idea that it had a monthly or annual fee attached. No thanks.",
+    "expected_tags": [
+      "BIZ_Paywall_Pricing"
+    ],
+    "human_rationale": "花189美元买硬件事先不知还要交订阅费而退货",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_223",
+    "rating": 3,
+    "date": "2026-05-14",
+    "text": "It’s ok. I’ve noticed only a few errors which occurred at the ends of calls where nothing was said but the mic was on. For instance one auto generated note highlighted that someone couldn’t swim and made that a primary part of the note. Not only was this not mentioned on the call, when listening back at the time stamp there was complete silence. This gives me some pause as to how effective this will be for professional purposes.",
+    "expected_tags": [
+      "AI_Summary_Hallucination"
+    ],
+    "human_rationale": "通话末尾静音段AI无中生有脑补某人不会游泳",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_232",
+    "rating": 1,
+    "date": "2026-05-05",
+    "text": "Not what you’re likely thinking. This app appears to require that a separate (expensive!) hardware device be purchased and then used with your iOS/iPad device. That this is the case is not particularly obvious (no doubt intended). That said, it does look like perhaps audio transcripts recorded on an iPhone for example, can be imported into and then processed by the Plaud AI engine. Unfortunately (also not apparent until they’ve got you “hooked”, you can’t test how well that functionality works…..until after you’ve signed up. \n\nI for one am tired of this kind of snot-nosed tech-bro behavior. Just be fargin’ honest kids. Jesus! - a recently retired aerospace/engineering tech fellow.",
+    "expected_tags": [
+      "NOISE_Non_Product_Issue"
+    ],
+    "human_rationale": "未买硬件路人抱怨App必须买昂贵独立硬件才能用",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_235",
+    "rating": 1,
+    "date": "2026-05-01",
+    "text": "Simply doesn’t work :(. Bought the pro device and started the trial today. Generation never finished (tried auto and non-auto), takes forever and results with a generic error message without any details what to do next. $20 a month is also a joke as Otter or Notability provide the same for the half of the price. The device has the display, but it is useless and just one button is confusing and not ergonomic (e.g. I want to separate meetings and using long press and other press is supper annoying and led to missing recordings). Transcription is also not the best, unfortunately. I run it in parallel with Notability and it transcribed better (less errors)",
+    "expected_tags": [
+      "AI_Summary_Hallucination",
+      "BIZ_Paywall_Pricing",
+      "HW_Build_Quality",
+      "AI_ASR_Accuracy"
+    ],
+    "human_rationale": "生成卡死报错 + 20美元月费贵一倍 + 屏幕无用且单按键反人类漏录 + 转写不如竞品准",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_236",
+    "rating": 1,
+    "date": "2026-04-30",
+    "text": "Want to like it. I spent too much money thinking this would be the perfect solution and by my 6th recording even though I have a full transcript. Plaud can’t generate a summary. I’ve tried on app and online. I had to copy it and have it done by granola.",
+    "expected_tags": [
+      "AI_Summary_Hallucination"
+    ],
+    "human_rationale": "已有完整转写稿但云端无法生成摘要",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_247",
+    "rating": 3,
+    "date": "2026-04-19",
+    "text": "Great device but with no Find My. I purchased my Plaud Note Pro with Find My a few months back.  I bought it mainly because it came with Find My.  Although the device has it baked in, Apple has it blocked primarily due to pending certification.  Plaud and Apple needs to fix this.",
+    "expected_tags": [
+      "FW_Ecosystem_FindMy"
+    ],
+    "human_rationale": "Note Pro宣传支持Find My但因待苹果认证被屏蔽",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_252",
+    "rating": 3,
+    "date": "2026-04-13",
+    "text": "No easy way to print transcript. I love this thing, but there seems no easy way to print out the . There should be from a way to just print to a the printer or copy and paste it’s very cumbersome.",
+    "expected_tags": [
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "缺乏简便直接打印或复制转写稿的方式",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_261",
+    "rating": 2,
+    "date": "2026-03-23",
+    "text": "No record from phone. Seriously? You have to buy their device to record? I downloaded the Plaud app but there is no option to record using your iPhone mic.\n\nDeleting",
+    "expected_tags": [
+      "NOISE_Non_Product_Issue"
+    ],
+    "human_rationale": "未买硬件路人抱怨不能拿iPhone自带麦克风免费录音",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_263",
+    "rating": 3,
+    "date": "2026-03-20",
+    "text": "Transcripciones. Muy buen aparato para grabar muchas formularios. Sucede que cuando hablas de forma técnicas o hay más de dos personas hablando se va a confundir se confunde y no sabe quién es la otra persona pero es muy bueno para ir mejorando. Yo estoy mejorando como líder y en venta y me escucho y escucho mi forma de hablar y ayuda mucho, pero para transcripciones le falta mucho que mejorar",
+    "expected_tags": [
+      "AI_Speaker_Label",
+      "AI_ASR_Accuracy"
+    ],
+    "human_rationale": "[西班牙语] 专业术语或超2人对话时说话人混淆且转写待提升",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_268",
+    "rating": 1,
+    "date": "2026-03-13",
+    "text": "Returning- No Bluetooth Capability. I run an online business and was looking forward to this replacing my note taking; however, it’s not compatible with AirPods.",
+    "expected_tags": [
+      "HW_Acoustic_Boundary"
+    ],
+    "human_rationale": "不兼容AirPods蓝牙耳机录通话（骨传导物理收音局限）",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_270",
+    "rating": 3,
+    "date": "2026-03-09",
+    "text": "NEEDS DARK MODE (eyes destroyed at night). Dark mode is part of apple’s sdk (software developer kit) no real reason why this is not in here from the jump?\n\nDark mode has been market/industry standard for years now. How are you an ai company (forward, progressive technology) but you coming in here missing industry standard features? \n\nYou’re now downgraded to ⭐️⭐️⭐️",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "缺少深色模式Dark Mode",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_285",
+    "rating": 2,
+    "date": "2026-02-23",
+    "text": "Full transcript copy. They stopped the ability to copy full transcripts.  This is really annoying considering the membership price.  There are so many of these devices out there now.  Go with something else!",
+    "expected_tags": [
+      "APP_Export_Integration"
+    ],
+    "human_rationale": "取消了一键复制完整转写稿功能",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_298",
+    "rating": 1,
+    "date": "2026-02-03",
+    "text": "Never subscribe for the free trial. They offer a 3-day free trial, but I was charged right away $240 and when I contacted Plaud AI team they recognized I signed up for a free trail but they told me they couldn’t process a refund. Money flushed down the toilet because this app is not useful for me.",
+    "expected_tags": [
+      "BIZ_Billing_Cancel",
+      "BIZ_Customer_Support"
+    ],
+    "human_rationale": "3天免费试用当场秒扣240美元 + 客服承认试用仍拒不退款",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_038",
+    "rating": 4,
+    "date": "2026-10-26",
+    "text": "Русский язык. Сделайте пожалуйста русский язык интерфейса приложения.",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "[俄语4星] 请求增加俄语客户端界面语言",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_133",
+    "rating": 4,
+    "date": "2026-08-04",
+    "text": "Good. Could be better. Enjoying using Plaud, and it does a terrific job memorializing meetings. It’s exactly what I have needed. However, one annoying aspect is that they chose a proprietary magnetic charger instead of a standard USB port. I suspect they did this to miniaturize the device itself, but when you slip it into the case, which is needed to take advantage of the MagSafe connector, it’s as thick as other AI assistant devices that use USB-C charging. The result is that whenever you go somewhere, you have to make sure you have that proprietary cable otherwise your device could die, and you have no way of using it. To me, this is a big deal. It’s already happened once to me.",
+    "expected_tags": [
+      "HW_Battery_Power"
+    ],
+    "human_rationale": "[4星带刺] 吐槽专用磁吸充电线而非USB-C口，忘带线设备即没电停摆",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_157",
+    "rating": 4,
+    "date": "2026-07-14",
+    "text": "Good tool. This is so great for interview and Dr visits \n\nThere is no way to tell how much battery is in the device without looking at the app\nOtherwise - I like it !",
+    "expected_tags": [
+      "HW_Build_Quality"
+    ],
+    "human_rationale": "[4星带刺] 硬件机身无电量显示，不看App不知剩余电量",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_168",
+    "rating": 4,
+    "date": "2026-07-08",
+    "text": "Needs Dark Mode. Love the features and functionality. Could really use a dark mode",
+    "expected_tags": [
+      "APP_Feature_Adaptation"
+    ],
+    "human_rationale": "[4星带刺] 诉求增加深色模式",
+    "split": "test"
+  },
+  {
+    "review_id": "PLAUD_AS_202",
+    "rating": 4,
+    "date": "2026-05-29",
+    "text": "Awesome product. Their shipping dept can use some improvement ensuring product are delivered but all in all, this product is a thumbs up.",
+    "expected_tags": [
+      "NOISE_Non_Product_Issue"
+    ],
+    "human_rationale": "[4星物流噪音] 产品满意，仅吐槽发货物流部门派送需改进",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_007",
+    "rating": 5,
+    "date": "2026-11-21",
+    "text": "Very helpful! - but change up the buttons!. This is a breakthrough tech aid for me. So helpful for keeping track of important interactions that otherwise would have required immense written note taking. The main thing I don’t like about Plaud is the darn buttons. Red means on? Red means stop! Why does green mean charging instead of recording? And having to carry the black item around everywhere. It should be smaller and easier to set up and use.",
+    "expected_tags": [
+      "HW_Build_Quality"
+    ],
+    "human_rationale": "[5星带刺] 吐槽机身物理按键与红绿指示灯逻辑反直觉",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_060",
+    "rating": 5,
+    "date": "2026-10-09",
+    "text": "Case Manager-Law Firm. This has been such a great device beyond helpful documents. Everything without missing a detail, the answer to my prayers.!",
+    "expected_tags": [],
+    "human_rationale": "[5星假触发词] 含missing但实为without missing a detail纯夸奖",
+    "split": "dev"
+  },
+  {
+    "review_id": "PLAUD_AS_001",
+    "rating": 5,
+    "date": "2026-12-02",
+    "text": "Useful. Really easy to document conversations and meetings. Useful templates and summaries. Convenient physical form factor",
+    "expected_tags": [],
+    "human_rationale": "[5星纯夸奖] 免检纯好评基准题",
+    "split": "dev"
+  }
+]

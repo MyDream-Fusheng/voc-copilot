@@ -1,0 +1,171 @@
+{
+  "summary": {
+    "version": "v1.0_final",
+    "model": "deepseek-ai/DeepSeek-V3",
+    "overall_80": {
+      "n": 80,
+      "exact_match_count": 76,
+      "exact_match_pct": 95.0,
+      "precision_pct": 97.0,
+      "recall_pct": 97.98,
+      "f1_pct": 97.49,
+      "tp": 97,
+      "fp_over_tagged": 3,
+      "fn_missed": 2
+    },
+    "dev_50": {
+      "n": 50,
+      "exact_match_count": 49,
+      "exact_match_pct": 98.0,
+      "precision_pct": 98.33,
+      "recall_pct": 98.33,
+      "f1_pct": 98.33,
+      "tp": 59,
+      "fp_over_tagged": 1,
+      "fn_missed": 1
+    },
+    "test_30_holdout": {
+      "n": 30,
+      "exact_match_count": 27,
+      "exact_match_pct": 90.0,
+      "precision_pct": 95.0,
+      "recall_pct": 97.44,
+      "f1_pct": 96.2,
+      "tp": 38,
+      "fp_over_tagged": 2,
+      "fn_missed": 1
+    },
+    "guardrail_blocked_count": 0,
+    "api_error_count": 0,
+    "wall_clock_sec": 130.55,
+    "total_cost_cny": 0.37609,
+    "bad_case_count": 4
+  },
+  "bad_cases": [
+    {
+      "review_id": "PLAUD_AS_033",
+      "split": "dev",
+      "rating": 3,
+      "expected_tags": [
+        "APP_Feature_Adaptation"
+      ],
+      "predicted_tags": [
+        "FW_Device_Connection"
+      ],
+      "missing_tags_fn": [
+        "APP_Feature_Adaptation"
+      ],
+      "extra_tags_fp": [
+        "FW_Device_Connection"
+      ],
+      "human_rationale": "未针对新款机型屏幕做适配优化",
+      "ai_evidences": [
+        {
+          "tag_code": "FW_Device_Connection",
+          "is_noise": false,
+          "evidence_quote": "Make iPhone Duo optimized. As said in title, tough to study conversations when not properly meant for newest technology",
+          "summary_zh": "iPhone Duo优化不足"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Make iPhone Duo optimized. As said in title, tough to study conversations when not properly meant for newest technology"
+    },
+    {
+      "review_id": "PLAUD_AS_075",
+      "split": "test",
+      "rating": 1,
+      "expected_tags": [
+        "BIZ_Paywall_Pricing"
+      ],
+      "predicted_tags": [
+        "BIZ_Customer_Support",
+        "BIZ_Paywall_Pricing"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "BIZ_Customer_Support"
+      ],
+      "human_rationale": "硬件好但付费套餐转写分钟数消耗过快不够用",
+      "ai_evidences": [
+        {
+          "tag_code": "BIZ_Paywall_Pricing",
+          "is_noise": false,
+          "evidence_quote": "Paid plan minutes run out too fast. After a year of using the PLAUD Note, I can say the device itself is good, but the subscription model ruins the experience.",
+          "summary_zh": "订阅套餐分钟数不足"
+        },
+        {
+          "tag_code": "BIZ_Customer_Support",
+          "is_noise": false,
+          "evidence_quote": "Support was polite, but couldn't address the core issue, which is the subscription structure.",
+          "summary_zh": "客服无法解决订阅问题"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Paid plan minutes run out too fast. After a year of using the PLAUD Note, I can say the device itself is good, but the subscription model ruins the experience.\nI bought the hardware and pay for a subscription, yet the included transcription minutes run out very quickly. After 12 months, I still have to constantly watch my remaining balance instead of just using the product I paid for.\nFor someone who invested in both the device and a paid plan, the allowance feels too limited and seems designed to push you toward the Unlimited plan. Support was polite, but couldn't address the core issue, which is the subscription structure.\nI don't recommend it unless they fix the subscription."
+    },
+    {
+      "review_id": "PLAUD_AS_208",
+      "split": "test",
+      "rating": 3,
+      "expected_tags": [
+        "APP_Export_Integration"
+      ],
+      "predicted_tags": [
+        "APP_Export_Integration",
+        "APP_UI_Regression"
+      ],
+      "missing_tags_fn": [],
+      "extra_tags_fp": [
+        "APP_UI_Regression"
+      ],
+      "human_rationale": "发到电脑上的笔记只是干巴巴的纯文本格式",
+      "ai_evidences": [
+        {
+          "tag_code": "APP_Export_Integration",
+          "is_noise": false,
+          "evidence_quote": "it doesn’t send good notes to your computer. It sends them as text files on your app.",
+          "summary_zh": "文件导出不便"
+        },
+        {
+          "tag_code": "APP_UI_Regression",
+          "is_noise": false,
+          "evidence_quote": "once you go to the inbox and open it, it’s very dry how it’s presented to you.",
+          "summary_zh": "App界面呈现枯燥"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Good but needs improvement. So it does note really good but it doesn’t send good notes to your computer. It sends them as text files on your app. They’re great but once you go to the inbox and open it, it’s very dry how it’s presented to you."
+    },
+    {
+      "review_id": "PLAUD_AS_298",
+      "split": "test",
+      "rating": 1,
+      "expected_tags": [
+        "BIZ_Billing_Cancel",
+        "BIZ_Customer_Support"
+      ],
+      "predicted_tags": [
+        "BIZ_Billing_Cancel"
+      ],
+      "missing_tags_fn": [
+        "BIZ_Customer_Support"
+      ],
+      "extra_tags_fp": [],
+      "human_rationale": "3天免费试用当场秒扣240美元 + 客服承认试用仍拒不退款",
+      "ai_evidences": [
+        {
+          "tag_code": "BIZ_Billing_Cancel",
+          "is_noise": false,
+          "evidence_quote": "They offer a 3-day free trial, but I was charged right away $240 and when I contacted Plaud AI team they recognized I signed up for a free trail but they told me they couldn’t process a refund.",
+          "summary_zh": "试用期秒扣全年费用且拒绝退款"
+        }
+      ],
+      "blocked_issues": [],
+      "api_error": null,
+      "text": "Never subscribe for the free trial. They offer a 3-day free trial, but I was charged right away $240 and when I contacted Plaud AI team they recognized I signed up for a free trail but they told me they couldn’t process a refund. Money flushed down the toilet because this app is not useful for me."
+    }
+  ]
+}

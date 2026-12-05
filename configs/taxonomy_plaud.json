@@ -1,0 +1,142 @@
+{
+  "profile_id": "plaud_note_v1.2",
+  "product_name": "Plaud Note / NotePin（磁吸与穿戴式 AI 录音卡）",
+  "tags": [
+    {
+      "tag_code": "HW_Battery_Power",
+      "name_zh": "电池续航短与充电故障",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "电池续航虚标缩水、充不进电、必须插着 USB 线才能开机工作、专用磁吸充电线不便而非通用 USB-C 接口"
+    },
+    {
+      "tag_code": "HW_Build_Quality",
+      "name_zh": "佩戴脱落与整机品控故障",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "磁吸/背夹佩戴不牢脱落遗失、物理按键或指示灯逻辑反人类/失灵、硬件本体无故停止录音或换新机仍坏、硬件机身缺乏直观剩余电量显示"
+    },
+    {
+      "tag_code": "HW_Acoustic_Boundary",
+      "name_zh": "硬件收音与蓝牙耳机通话局限",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "骨传导振动传感器物理收音局限：佩戴 AirPods 等蓝牙耳机打电话时手机听筒不震动导致无法录通话（注：即使评论标题写 No Bluetooth Capability / not compatible with AirPods，本质也是此项硬件收音局限而非手机配对故障），或硬件收音距离底噪硬伤"
+    },
+    {
+      "tag_code": "FW_Device_Connection",
+      "name_zh": "蓝牙连接与录音同步故障",
+      "department": "固件连接与生态组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "【硬件卡 ↔ 手机 App 之间】设备连不上手机 App、录音传进手机极慢或频繁断开同步、新机扫码配网报错（不含佩戴 AirPods 耳机通话不兼容问题）"
+    },
+    {
+      "tag_code": "FW_Ecosystem_FindMy",
+      "name_zh": "Find My 防丢配对失效",
+      "department": "固件连接与生态组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "Apple Find My 防丢定位无法配对启用、官方固件生态认证被苹果屏蔽"
+    },
+    {
+      "tag_code": "AI_Speaker_Label",
+      "name_zh": "多人说话人区分缺失或错乱",
+      "department": "AI 语音与大模型组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "持久声纹自动标人名功能被移除、多人对话分不清哪句话是谁说的（全标成 Speaker 1/2/3 或混淆主持人与对谈者）。注：若仅是把对话中提及的人名或公司名发音听错、拼写错误，归入 AI_ASR_Accuracy 而非本项"
+    },
+    {
+      "tag_code": "AI_ASR_Accuracy",
+      "name_zh": "语音转文字错漏与乱码",
+      "department": "AI 语音与大模型组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "日常语速听错词或漏录词句、把人名/商业名词拼写错误、要求像机器人一样发音、转写稿夹杂外文乱码字符、小语种或专业术语语音识别差"
+    },
+    {
+      "tag_code": "AI_Summary_Hallucination",
+      "name_zh": "AI 编造内容、漏重点或生成卡死",
+      "department": "AI 语音与大模型组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "无中生有捏造从未发生的对话（如静音段脑补事实）、长文摘要漏掉核心讨论、云端转写或摘要一直转圈卡死生成失败。注：若用户明确肯定自动摘要好用，仅吐槽编辑器内缺少列表格式/字号/模板操作不便，归客户端层而非本项"
+    },
+    {
+      "tag_code": "APP_UI_Regression",
+      "name_zh": "App 改版难用与升级丢配置",
+      "department": "客户端交互与工作流组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "App 版本升级改版后界面变复杂反直觉、首页强塞无法关闭的日历横幅遮挡、更新清空用户自定义 Prompt 或丢失账号数据、无故频繁掉登录、账户信息入口极难找"
+    },
+    {
+      "tag_code": "APP_Feature_Adaptation",
+      "name_zh": "多端适配与深色模式等功能缺失",
+      "department": "客户端交互与工作流组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "App 内部基础特性缺失：不支持 iPad 大屏或横屏适配、缺深色模式（Dark Mode）、无法调字号/加粗/列表排版或缺乏盲人 VoiceOver 无障碍支持、缺少特定语种客户端界面语言、播放音频时无法重命名文件或缺少录音中角标"
+    },
+    {
+      "tag_code": "APP_Export_Integration",
+      "name_zh": "文件导出不便与外部软件集成失效",
+      "department": "客户端交互与工作流组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "【手机 App ↔ 外部系统/电脑之间】导出或打印 PDF 残缺不便、禁止复制完整转写稿、难以传到桌面电脑或通过数据线导出、与外部日历（Calendar / Outlook）或自动发邮件（Autoflow）等第三方工具同步集成缺失或失效、不用云服务也强制绑定云账号"
+    },
+    {
+      "tag_code": "BIZ_Paywall_Pricing",
+      "name_zh": "额外订阅收费贵与转写时长不足",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "已购买实体硬件的用户批评额外付费订阅制度本身、月费年费定价过高、套餐转写分钟数不够用、强制要求升级更贵套餐、故意阻碍使用外部模型、买回硬件才发现还要交年费。注：因某项技术故障感叹白花钱/亏我买了会员的不标此项；根本没买硬件的路人抱怨免费 App 需先买实体硬件才能用的归 NOISE_Non_Product_Issue"
+    },
+    {
+      "tag_code": "BIZ_Billing_Cancel",
+      "name_zh": "试用期乱扣费与退订困难",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "免费试用期当场秒扣全年费用、在已购套餐外异常超额多扣费、取消订阅流程极度困难（发十几封邮件退不掉、取消后仍继续刷卡扣款）"
+    },
+    {
+      "tag_code": "BIZ_Customer_Support",
+      "name_zh": "AI 客服敷衍缺人工与售后差",
+      "department": "商业化与客服运营组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "实际联系售后客服时全程只有 AI 机器人兜圈子找不到真人客服、客服拒绝合理退款申请"
+    },
+    {
+      "tag_code": "NOISE_Pure_Emotion",
+      "name_zh": "无具体事实的纯情绪宣泄",
+      "department": "非研发噪音（已剔除）",
+      "track": "Excluded_Noise",
+      "is_noise": true,
+      "definition": "整条评论仅有辱骂或极笼统感叹（如 'Garbage'、'Too glitchy'、'Still clunky, not ready for primetime'），不含任何可定位到具体软硬件模块或收费规则的细节"
+    },
+    {
+      "tag_code": "NOISE_Non_Product_Issue",
+      "name_zh": "未购机路人误评与纯物流吐槽",
+      "department": "非研发噪音（已剔除）",
+      "track": "Excluded_Noise",
+      "is_noise": true,
+      "definition": "非产品研发噪音：1) 根本未购买实体硬件的路人下载免费 App，抱怨要求购买昂贵独立硬件设备或不能用手机自带麦克风免费录音；2) 对产品本身满意，唯一提到的不足仅为快递发货物流部门（shipping dept）派送改进"
+    },
+    {
+      "tag_code": "OTHER_Emerging_Issue",
+      "name_zh": "新发未归类具体痛点（开放雷达槽）",
+      "department": "待产品经理复核定类",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "开放世界兜底槽：确属具体的产品软硬件、合规隐私或服务缺陷，但明显无法归入上方任何已知标签的新发问题（严禁将普通已知问题或纯情绪吐槽放入此槽）"
+    }
+  ]
+}
