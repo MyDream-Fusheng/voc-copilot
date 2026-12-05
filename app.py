@@ -4,6 +4,7 @@ import glob
 import io
 import json
 import os
+import urllib.request
 
 import altair as alt
 import pandas as pd
@@ -30,13 +31,32 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# 兼容云端部署密钥注入
+# 兼容云端部署密钥与可选配置注入
 try:
-    for secret_key in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL_MAIN", "LLM_MODEL_LIGHT"):
+    for secret_key in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL_MAIN", "LLM_MODEL_LIGHT", "FEEDBACK_WEBHOOK_URL", "HIDE_FEEDBACK_FORM"):
         if secret_key in st.secrets:
             os.environ[secret_key] = str(st.secrets[secret_key])
 except Exception:
     pass
+
+
+def _push_feishu_webhook(webhook_url, record):
+    """将外部体验反馈实时推送到飞书群自定义机器人，实现云端永久留存"""
+    text_body = (
+        f"【VoC-to-PRD Copilot 新试用反馈】\n"
+        f"时间：{record['timestamp']}\n"
+        f"身份：{record['role']}\n"
+        f"评分：{record['score']} / 5 分\n"
+        f"建议：{record['comment'] or '（未填写文字建议）'}"
+    )
+    req = urllib.request.Request(
+        url=webhook_url.strip(),
+        data=json.dumps({"msg_type": "text", "content": {"text": text_body}}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        return resp.status == 200
 
 
 def _parse_uploaded_reviews(up_file):
@@ -363,6 +383,47 @@ if all_ranked:
             )
             st.altair_chart(d_chart, use_container_width=True)
 
+    # ==================== 月度痛点爆发趋势图（版本拐点定位） ====================
+    trend_rows = []
+    for x in all_ranked:
+        for ev in x.get("evidences", []):
+            ym = (ev.get("date") or "")[:7]
+            if len(ym) == 7 and ym[4] == "-":
+                trend_rows.append({"月份": ym, "痛点": x["name_zh"], "tag_code": x["tag_code"]})
+
+    if trend_rows:
+        st.subheader("月度痛点爆发趋势（版本异常拐点追踪）")
+        trend_raw_df = pd.DataFrame(trend_rows)
+        all_months = sorted(trend_raw_df["月份"].unique())[-12:]
+        default_tags = [x["name_zh"] for x in all_ranked[:5]]
+        all_tag_names = [x["name_zh"] for x in all_ranked]
+        selected_trend_tags = st.multiselect(
+            "选择要追踪月度走势的痛点（默认展示星级拖拽 Top 5）",
+            options=all_tag_names,
+            default=default_tags,
+        )
+        if selected_trend_tags:
+            sub_df = trend_raw_df[
+                trend_raw_df["月份"].isin(all_months) & trend_raw_df["痛点"].isin(selected_trend_tags)
+            ]
+            agg_df = sub_df.groupby(["月份", "痛点"]).size().reset_index(name="提及次数")
+            # 补齐无反馈月份为 0，保证折线连续不跳断
+            full_idx = pd.MultiIndex.from_product([all_months, selected_trend_tags], names=["月份", "痛点"])
+            agg_df = agg_df.set_index(["月份", "痛点"]).reindex(full_idx, fill_value=0).reset_index()
+
+            line_chart = (
+                alt.Chart(agg_df)
+                .mark_line(point=True, strokeWidth=2.4)
+                .encode(
+                    x=alt.X("月份:O", title="评价月份（注：当月若未满整月，末尾数值偏低属正常截断）"),
+                    y=alt.Y("提及次数:Q", title="月度提及人次"),
+                    color=alt.Color("痛点:N", legend=alt.Legend(orient="bottom", title=None, columns=3)),
+                    tooltip=["月份", "痛点", "提及次数"],
+                )
+                .properties(height=280)
+            )
+            st.altair_chart(line_chart, use_container_width=True)
+
 # ==================== 第三层：立项决策表 + 原声核验 + PRD 简报 ====================
 tab_matrix, tab_prd, tab_audit = st.tabs([
     "立项优先级清单与原声核验",
@@ -466,22 +527,33 @@ with tab_audit:
         st.markdown("**被护栏拦截的 AI 编造引文 / 越界标签**")
         st.json(ga["blocked_details"]) if ga["blocked_details"] else st.success("本批次未出现 AI 编造或越界标签（拦截数为 0）。")
 
-# ==================== 底部：体验反馈收集 ====================
-st.divider()
-with st.expander("外部体验官反馈收集（10 秒打卡）"):
-    with st.form("user_feedback_form", clear_on_submit=True):
-        fc1, fc2 = st.columns(2)
-        role = fc1.selectbox("您的角色背景", ["硬件/AI 产品经理", "跨境电商/商业化运营", "研发工程师", "招聘面试官/投资人", "其他"])
-        score = fc2.slider("该决策台对改款立项的帮助度 (1~5分)", 1, 5, 5)
-        comment = st.text_input("最直观的感受或最需要改进的一点：")
-        if st.form_submit_button("提交反馈"):
-            fb_record = {
-                "timestamp": datetime.now().isoformat(timespec="seconds"),
-                "role": role,
-                "score": score,
-                "comment": comment.strip(),
-            }
-            os.makedirs("data/processed", exist_ok=True)
-            with open("data/processed/user_feedback_log.jsonl", "a", encoding="utf-8") as f:
-                f.write(json.dumps(fb_record, ensure_ascii=False) + "\n")
-            st.success("感谢您的真实反馈，已记录。")
+# ==================== 底部：体验反馈收集（支持飞书 Webhook 永久推送 & 一键隐藏） ====================
+hide_feedback = os.environ.get("HIDE_FEEDBACK_FORM", "false").strip().lower() in ("1", "true", "yes")
+if not hide_feedback:
+    st.divider()
+    with st.expander("外部体验官反馈收集（10 秒打卡）"):
+        with st.form("user_feedback_form", clear_on_submit=True):
+            fc1, fc2 = st.columns(2)
+            role = fc1.selectbox("您的角色背景", ["硬件/AI 产品经理", "跨境电商/商业化运营", "研发工程师", "招聘面试官/投资人", "其他"])
+            score = fc2.slider("该决策台对改款立项的帮助度 (1~5分)", 1, 5, 5)
+            comment = st.text_input("最直观的感受或最需要改进的一点：")
+            if st.form_submit_button("提交反馈"):
+                fb_record = {
+                    "timestamp": datetime.now().isoformat(timespec="seconds"),
+                    "role": role,
+                    "score": score,
+                    "comment": comment.strip(),
+                }
+                os.makedirs("data/processed", exist_ok=True)
+                with open("data/processed/user_feedback_log.jsonl", "a", encoding="utf-8") as f:
+                    f.write(json.dumps(fb_record, ensure_ascii=False) + "\n")
+
+                webhook_url = os.environ.get("FEEDBACK_WEBHOOK_URL", "").strip()
+                if webhook_url:
+                    try:
+                        _push_feishu_webhook(webhook_url, fb_record)
+                        st.success("反馈已实时推送至产品经理飞书并永久留存，感谢您的体验！")
+                    except Exception as e:
+                        st.warning(f"本地已记录，但飞书推送异常：{e}")
+                else:
+                    st.success("感谢您的真实反馈，已记录（如需云端永久推送，请在 Secrets 配置 FEEDBACK_WEBHOOK_URL）。")
