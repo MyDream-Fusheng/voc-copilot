@@ -4,6 +4,7 @@ import glob
 import io
 import json
 import os
+import re
 import urllib.request
 
 import altair as alt
@@ -59,8 +60,16 @@ def _push_feishu_webhook(webhook_url, record):
         return resp.status == 200
 
 
+def _parse_rating_value(raw_val):
+    """兼容纯数字 '4' 以及 Amazon 标准格式 '4.0 out of 5 stars'"""
+    if raw_val in (None, ""):
+        return None
+    m = re.search(r"(\d+(?:\.\d+)?)", str(raw_val))
+    return int(round(float(m.group(1)))) if m else None
+
+
 def _parse_uploaded_reviews(up_file):
-    """统一清洗用户上传的 CSV / JSON 评论表，兼容常见列名与缺失字段"""
+    """统一清洗用户上传的 CSV / JSON 评论表，原生兼容 Amazon 导出表与常见多语种格式"""
     raw_bytes = up_file.read().decode("utf-8-sig", errors="ignore")
     if up_file.name.endswith(".json"):
         raw_list = json.loads(raw_bytes)
@@ -68,12 +77,12 @@ def _parse_uploaded_reviews(up_file):
             {
                 "review_id": str(item.get("review_id") or f"CUSTOM_{idx:03d}"),
                 "country": str(item.get("country") or ""),
-                "rating": int(float(item["rating"])) if item.get("rating") not in (None, "") else None,
+                "rating": _parse_rating_value(item.get("rating")),
                 "date": str(item.get("date") or ""),
-                "text": str(item.get("text") or item.get("review") or ""),
+                "text": str(item.get("text") or item.get("review") or item.get("reviews") or ""),
             }
             for idx, item in enumerate(raw_list, 1)
-            if (item.get("text") or item.get("review"))
+            if (item.get("text") or item.get("review") or item.get("reviews"))
         ]
 
     reader = csv.DictReader(io.StringIO(raw_bytes))
@@ -81,15 +90,25 @@ def _parse_uploaded_reviews(up_file):
     for idx, row in enumerate(reader, 1):
         norm_row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
         r_val = norm_row.get("rating") or norm_row.get("stars") or ""
-        body = norm_row.get("text") or norm_row.get("review") or norm_row.get("body") or norm_row.get("content") or ""
-        if not body:
+        title = norm_row.get("review title") or norm_row.get("title") or ""
+        body = (
+            norm_row.get("text")
+            or norm_row.get("reviews")
+            or norm_row.get("review")
+            or norm_row.get("body")
+            or norm_row.get("content")
+            or norm_row.get("comment")
+            or ""
+        )
+        full_text = f"{title}. {body}".strip() if (title and body) else (body or title)
+        if not full_text:
             continue
         parsed.append({
-            "review_id": norm_row.get("review_id") or norm_row.get("id") or f"CUSTOM_{idx:03d}",
+            "review_id": norm_row.get("review_id") or norm_row.get("id") or norm_row.get("") or f"CUSTOM_{idx:03d}",
             "country": norm_row.get("country") or "",
-            "rating": int(float(r_val)) if r_val else None,
+            "rating": _parse_rating_value(r_val),
             "date": norm_row.get("date") or "",
-            "text": body,
+            "text": full_text,
         })
     return parsed
 
@@ -150,7 +169,10 @@ MODEL_OPTIONS = {
 with st.sidebar:
     st.subheader("工作台配置")
 
-    config_files = sorted(glob.glob("configs/taxonomy_*.json"), key=lambda p: (0 if "plaud" in p else 1, p))
+    config_files = sorted(
+        glob.glob("configs/taxonomy_*.json"),
+        key=lambda p: (0 if "plaud" in p else (1 if "insta360" in p else 2), p),
+    )
     cfg_labels = {}
     for path in config_files:
         cfg_data, _ = load_taxonomy(path)
@@ -175,6 +197,7 @@ with st.sidebar:
     PRODUCT_DATASETS = {
         "configs/taxonomy_plaud.json": ("data/raw/reviews_raw.json", "data/processed/full_global_plaud_report.json"),
         "configs/taxonomy_insta360.json": ("data/raw/insta360_reviews.json", "data/processed/insta360_pilot_100_report.json"),
+        "configs/taxonomy_smart_camera.json": ("data/raw/amazon_mi_camera_150_sample.csv", None),
     }
     raw_dataset_path, precomputed_report_path = PRODUCT_DATASETS.get(
         selected_cfg_path,
@@ -183,35 +206,46 @@ with st.sidebar:
 
     uploaded_reviews = None
     sample_size = 30
+    upload_limit = 100
     if data_mode.startswith("内置"):
         sample_size = st.slider("实时重跑抽样条数", min_value=10, max_value=300, value=30, step=10)
     else:
-        up_file = st.file_uploader("上传含 text/review 与 rating 的 CSV 或 JSON", type=["csv", "json"])
+        up_file = st.file_uploader("上传含 text/Reviews 与 Rating 的 CSV 或 JSON", type=["csv", "json"])
         if up_file is not None:
             uploaded_reviews = _parse_uploaded_reviews(up_file)
             st.success(f"已读取 {len(uploaded_reviews)} 条有效评论")
+            if len(uploaded_reviews) > 150:
+                upload_limit = st.slider(
+                    "网页端单次实时跑批上限（防超长等待）",
+                    min_value=20,
+                    max_value=min(300, len(uploaded_reviews)),
+                    value=100,
+                    step=20,
+                )
 
     run_btn = st.button("开始脱水归因与立项排序", type="primary", width="stretch")
 
 # ==================== 切换模板自动切换预置全量报告 ====================
 if st.session_state.get("active_cfg_path") != selected_cfg_path:
     st.session_state["active_cfg_path"] = selected_cfg_path
-    for p in (precomputed_report_path, "data/processed/demo_sample_report.json"):
-        if os.path.exists(p):
-            with open(p, "r", encoding="utf-8") as f:
-                st.session_state["board_report"] = json.load(f)
-            break
+    if precomputed_report_path and os.path.exists(precomputed_report_path):
+        with open(precomputed_report_path, "r", encoding="utf-8") as f:
+            st.session_state["board_report"] = json.load(f)
 
 if run_btn:
     if data_mode.startswith("上传"):
         if not uploaded_reviews:
             st.error("请先上传有效的 CSV 或 JSON 评论文件。")
             st.stop()
-        batch = uploaded_reviews
+        batch = uploaded_reviews[:upload_limit] if len(uploaded_reviews) > 150 else uploaded_reviews
     else:
-        with open(raw_dataset_path, "r", encoding="utf-8") as f:
-            all_raw = json.load(f)
-        batch = all_raw[:sample_size]
+        if raw_dataset_path.endswith(".csv"):
+            with open(raw_dataset_path, "rb") as bf:
+                batch = _parse_uploaded_reviews(bf)[:sample_size]
+        else:
+            with open(raw_dataset_path, "r", encoding="utf-8") as f:
+                all_raw = json.load(f)
+            batch = all_raw[:sample_size]
 
     with st.spinner(f"正在处理 {len(batch)} 条评论并逐字核验原文证据..."):
         st.session_state["board_report"] = run_pipeline(

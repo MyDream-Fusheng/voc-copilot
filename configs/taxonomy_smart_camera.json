@@ -1,0 +1,94 @@
+{
+  "profile_id": "smart_camera_amazon_v1.0",
+  "product_name": "家用智能云台安防摄像头（Amazon 电商实测版）",
+  "tags": [
+    {
+      "tag_code": "HW_Optics_Audio_Quality",
+      "name_zh": "画质清晰度、夜视与双向语音硬件表现",
+      "department": "硬件光学与声学组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "白天或夜间红外夜视画质模糊、逆光曝光差、镜头视角受限或双向对讲麦克风/扬声器音量小杂音大"
+    },
+    {
+      "tag_code": "HW_Power_Durability",
+      "name_zh": "硬件故障损坏、供电接口与耐用性",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "摄像头使用数月后硬件损坏罢工、云台电机异响卡死、必须常插电无内置备用电池、电源线太短或无断电续航"
+    },
+    {
+      "tag_code": "HW_Outdoor_Mount_Boundary",
+      "name_zh": "室内外防水边界与支架安装结构限制",
+      "department": "硬件结构与电源组",
+      "track": "Track_B_Hardware_PRD",
+      "is_noise": false,
+      "definition": "抱怨仅限室内使用不防水防尘无法装在室外、底座/壁挂安装配件或角度固定不便"
+    },
+    {
+      "tag_code": "FW_Wifi_Offline_Stability",
+      "name_zh": "Wi-Fi 配网困难与频繁掉线离线（Offline）",
+      "department": "固件网络与连接组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "初次配对连不上路由器（如仅支持 2.4G Wi-Fi / 热点难配网）、正常供电和网络下频繁莫名离线需拔插电源重启、或实时画面卡顿加载不出"
+    },
+    {
+      "tag_code": "FW_Storage_SD_Recording",
+      "name_zh": "SD 存储卡读写异常、无网停录与视频占空间",
+      "department": "固件存储与编码组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "插了 SD 内存卡却无法离线连续录像（断网就停录）、存储卡报错不识别或录满不自动循环覆盖、高清模式每天占用十几 GB 空间过快写满"
+    },
+    {
+      "tag_code": "APP_UX_Motion_Alerts",
+      "name_zh": "手机 App 卡顿、移动侦测与告警回放难用",
+      "department": "客户端交互与算法组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "App 软件本身 Bug 多或操作繁琐、移动侦测误报漏报、告警短视频仅 10 秒太短或冷却时间过长、回放时间轴拖动难用、弹窗广告烦人"
+    },
+    {
+      "tag_code": "BIZ_Cloud_Privacy_Security",
+      "name_zh": "云存储缺失/付费限制与隐私安全担忧",
+      "department": "商业化与云合规组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "缺少免费或可用云存储服务（断网/被盗即丢录像）、强制云订阅收费或对摄像头云端隐私安全（Security/Privacy）的担忧"
+    },
+    {
+      "tag_code": "BIZ_Customer_Support_Warranty",
+      "name_zh": "官方售后响应差、保修推诿与说明书缺失",
+      "department": "售后运营与客服组",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "保修期内坏机联系官方客服无人回应或拒绝退货换新、随箱说明书或配网指引信息严重不足"
+    },
+    {
+      "tag_code": "NOISE_Pure_Emotion",
+      "name_zh": "无具体事实的纯情绪宣泄",
+      "department": "非研发噪音（已剔除）",
+      "track": "Excluded_Noise",
+      "is_noise": true,
+      "definition": "仅有辱骂、感叹或极笼统抱怨词（如 'Worst product'、'Waste of money'），不含任何可定位到具体摄像头模块或服务的事实"
+    },
+    {
+      "tag_code": "NOISE_Non_Product_Issue",
+      "name_zh": "快递物流、包装与非产品本体吐槽",
+      "department": "非研发噪音（已剔除）",
+      "track": "Excluded_Noise",
+      "is_noise": true,
+      "definition": "单纯抱怨电商快递发货慢、外包装破损或发错货，非摄像头产品本身软硬件问题"
+    },
+    {
+      "tag_code": "OTHER_Emerging_Issue",
+      "name_zh": "新发未归类具体痛点（开放雷达槽）",
+      "department": "待产品经理复核定类",
+      "track": "Track_A_Agile_Hotfix",
+      "is_noise": false,
+      "definition": "开放世界兜底槽：确属具体的摄像头软硬件问题，但明显无法归入上方任何已知标签的新发问题"
+    }
+  ]
+}
