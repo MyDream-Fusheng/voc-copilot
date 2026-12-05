@@ -4,14 +4,33 @@ import glob
 import io
 import json
 import os
+
+import altair as alt
+import pandas as pd
 import streamlit as st
 
 from src.guardrails import load_taxonomy
 from src.pipeline import run_pipeline
 
-st.set_page_config(page_title="Global VoC-to-PRD Copilot", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="Global VoC-to-PRD Copilot", layout="wide")
 
-# 兼容云端部署密钥注入（Streamlit Community Cloud Secrets 自动映射至环境变量）
+# 注入极简 B2B SaaS 样式：收敛留白、移除冗余装饰，突出指标与图表层级
+st.markdown(
+    """
+    <style>
+    .block-container { padding-top: 2rem; padding-bottom: 2.5rem; }
+    div[data-testid="stMetric"] {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 14px 16px;
+        border-radius: 8px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# 兼容云端部署密钥注入
 try:
     for secret_key in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL_MAIN", "LLM_MODEL_LIGHT"):
         if secret_key in st.secrets:
@@ -19,18 +38,97 @@ try:
 except Exception:
     pass
 
-st.title("🧭 出海硬件海外差评「脱水归因」与改款立项决策台")
-st.caption("防幻觉工程闭环：纯好评免检省流 → 智能级联分诊路由 → 多语种原文逐字溯源校验 → 守恒型星级拖拽精算")
 
+def _parse_uploaded_reviews(up_file):
+    """统一清洗用户上传的 CSV / JSON 评论表，兼容常见列名与缺失字段"""
+    raw_bytes = up_file.read().decode("utf-8-sig", errors="ignore")
+    if up_file.name.endswith(".json"):
+        raw_list = json.loads(raw_bytes)
+        return [
+            {
+                "review_id": str(item.get("review_id") or f"CUSTOM_{idx:03d}"),
+                "country": str(item.get("country") or ""),
+                "rating": int(float(item["rating"])) if item.get("rating") not in (None, "") else None,
+                "date": str(item.get("date") or ""),
+                "text": str(item.get("text") or item.get("review") or ""),
+            }
+            for idx, item in enumerate(raw_list, 1)
+            if (item.get("text") or item.get("review"))
+        ]
+
+    reader = csv.DictReader(io.StringIO(raw_bytes))
+    parsed = []
+    for idx, row in enumerate(reader, 1):
+        norm_row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+        r_val = norm_row.get("rating") or norm_row.get("stars") or ""
+        body = norm_row.get("text") or norm_row.get("review") or norm_row.get("body") or norm_row.get("content") or ""
+        if not body:
+            continue
+        parsed.append({
+            "review_id": norm_row.get("review_id") or norm_row.get("id") or f"CUSTOM_{idx:03d}",
+            "country": norm_row.get("country") or "",
+            "rating": int(float(r_val)) if r_val else None,
+            "date": norm_row.get("date") or "",
+            "text": body,
+        })
+    return parsed
+
+
+def _clean_tier_label(raw_tier):
+    """剥离旧报告中残留的圆点表情，转为严谨的 P0 / P1 / P2 分级文字"""
+    if "P0" in raw_tier:
+        return "P0 紧急阻断"
+    if "P1" in raw_tier:
+        return "P1 重点排期"
+    return "P2 体验打磨"
+
+
+def _build_prd_brief_markdown(report, all_items):
+    """将结构化归因数据确定性拼装为可直接上会的立项优先级简报（不编造任何外部细节）"""
+    ov = report["overview"]
+    sw_items = [x for x in all_items if x["action_type"] == "近期热修（软件/AI/运营）"][:5]
+    hw_items = [x for x in all_items if x["action_type"] == "硬件改款（结构/电源/声学）"]
+
+    lines = [
+        f"# {report['product_name']} — 海外 VoC 改款立项优先级简报",
+        "",
+        "## 一、大盘口碑脱水结论",
+        f"- 样本覆盖：{ov['total_reviews']} 条真实评价（剔除 {ov['noise_excluded_count']} 条非研发噪音，有效样本 {ov['valid_reviews_count']} 条）",
+        f"- 评分水位：原始均分 **{ov['raw_avg_rating']}★** → 剔除噪音后真实均分 **{ov['effective_avg_rating']}★**（{ov.get('rating_uplift_clean', 0.0):+.3f}★）",
+        "",
+        "## 二、近期敏捷止血清单（App / 固件 OTA / 算法 / 运营，0 硬件开模费）",
+    ]
+    for idx, x in enumerate(sw_items, 1):
+        top_quote = x["evidences"][0]["evidence_quote"] if x["evidences"] else ""
+        lines.append(
+            f"{idx}. **[{x['priority']}] {x['name_zh']}**（{x['department']}）— "
+            f"拖拽总分 `{x['star_drag']:.4f}★`｜提及 `{x['mention_count']}` 人（{x['mention_share_pct']}%）\n"
+            f"   - 代表原声：*\"{top_quote}\"*"
+        )
+
+    lines.extend(["", "## 三、下一代硬件改款立项输入（Gen-2 PRD 硬件结构评估）"])
+    if not hw_items:
+        lines.append("- 当前样本池未检出需改模的物理硬件痛点。")
+    else:
+        for idx, x in enumerate(hw_items, 1):
+            top_quote = x["evidences"][0]["evidence_quote"] if x["evidences"] else ""
+            lines.append(
+                f"{idx}. **[{x['priority']}] {x['name_zh']}**（{x['department']}）— "
+                f"拖拽总分 `{x['star_drag']:.4f}★`｜提及 `{x['mention_count']}` 人（{x['mention_share_pct']}%）\n"
+                f"   - 代表原声：*\"{top_quote}\"*"
+            )
+    return "\n".join(lines)
+
+
+# ==================== 左侧栏：极简参数配置 ====================
 MODEL_OPTIONS = {
-    "⚡ 智能级联分诊路由（推荐 · 小模型初诊 + 疑难转专家）": "cascade_router",
-    "🧠 DeepSeek-V3（满血旗舰全量精审）": "deepseek-ai/DeepSeek-V3",
-    "🚀 Qwen2.5-7B-Instruct（轻量高速模型）": "Qwen/Qwen2.5-7B-Instruct",
+    "智能级联路由（轻量初诊 + 疑难转专家）": "cascade_router",
+    "DeepSeek-V3（全量旗舰精审）": "deepseek-ai/DeepSeek-V3",
+    "Qwen2.5-7B-Instruct（轻量高速）": "Qwen/Qwen2.5-7B-Instruct",
 }
 
-# ==================== 左侧栏：产品与评论源配置 ====================
 with st.sidebar:
-    st.header("⚙️ 分析参数设置")
+    st.subheader("工作台配置")
 
     config_files = sorted(glob.glob("configs/taxonomy_*.json"), key=lambda p: (0 if "plaud" in p else 1, p))
     cfg_labels = {}
@@ -38,20 +136,20 @@ with st.sidebar:
         cfg_data, _ = load_taxonomy(path)
         cfg_labels[cfg_data["product_name"]] = path
 
-    selected_product_label = st.selectbox("1. 选择目标硬件品类模板", list(cfg_labels.keys()), index=0)
+    selected_product_label = st.selectbox("1. 目标硬件品类模板", list(cfg_labels.keys()), index=0)
     selected_cfg_path = cfg_labels[selected_product_label]
     tax_cfg, _ = load_taxonomy(selected_cfg_path)
 
-    with st.expander(f"查看当前模板的 {len(tax_cfg['tags'])} 个归因标签（含新物种雷达槽）"):
+    with st.expander(f"查看当前模板的 {len(tax_cfg['tags'])} 个标准标签"):
         for t in tax_cfg["tags"]:
             st.markdown(f"- `{t['tag_code']}`：{t['name_zh']}")
 
     data_mode = st.radio(
-        "2. 选择评论数据源",
-        ["模式 A：内置对应硬件全球多国真实评论库", "模式 B：上传自有评论表 (CSV / JSON)"],
+        "2. 评论数据源",
+        ["内置对应产品多国真评价库", "上传自有评论表 (CSV / JSON)"],
     )
 
-    model_label = st.selectbox("3. 选择 AI 归因路由策略", list(MODEL_OPTIONS.keys()), index=0)
+    model_label = st.selectbox("3. 模型调度策略", list(MODEL_OPTIONS.keys()), index=0)
     model_choice = MODEL_OPTIONS[model_label]
 
     PRODUCT_DATASETS = {
@@ -65,46 +163,17 @@ with st.sidebar:
 
     uploaded_reviews = None
     sample_size = 30
-    if data_mode.startswith("模式 A"):
-        sample_size = st.slider("实时重跑抽样条数（取自当前产品全球评价池）", min_value=10, max_value=300, value=30, step=10)
+    if data_mode.startswith("内置"):
+        sample_size = st.slider("实时重跑抽样条数", min_value=10, max_value=300, value=30, step=10)
     else:
-        up_file = st.file_uploader("上传含评论正文 (text/review) 与星级 (rating) 的表格", type=["csv", "json"])
+        up_file = st.file_uploader("上传含 text/review 与 rating 的 CSV 或 JSON", type=["csv", "json"])
         if up_file is not None:
-            raw_bytes = up_file.read().decode("utf-8-sig", errors="ignore")
-            if up_file.name.endswith(".json"):
-                raw_list = json.loads(raw_bytes)
-                uploaded_reviews = [
-                    {
-                        "review_id": str(item.get("review_id") or f"CUSTOM_{idx:03d}"),
-                        "country": str(item.get("country") or ""),
-                        "rating": int(float(item["rating"])) if item.get("rating") not in (None, "") else None,
-                        "date": str(item.get("date") or ""),
-                        "text": str(item.get("text") or item.get("review") or ""),
-                    }
-                    for idx, item in enumerate(raw_list, 1)
-                    if (item.get("text") or item.get("review"))
-                ]
-            else:
-                reader = csv.DictReader(io.StringIO(raw_bytes))
-                uploaded_reviews = []
-                for idx, row in enumerate(reader, 1):
-                    norm_row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
-                    r_val = norm_row.get("rating") or norm_row.get("stars") or ""
-                    body = norm_row.get("text") or norm_row.get("review") or norm_row.get("body") or norm_row.get("content") or ""
-                    if not body:
-                        continue
-                    uploaded_reviews.append({
-                        "review_id": norm_row.get("review_id") or norm_row.get("id") or f"CUSTOM_{idx:03d}",
-                        "country": norm_row.get("country") or "",
-                        "rating": int(float(r_val)) if r_val else None,
-                        "date": norm_row.get("date") or "",
-                        "text": body,
-                    })
-            st.success(f"成功读取有效评论 {len(uploaded_reviews)} 条")
+            uploaded_reviews = _parse_uploaded_reviews(up_file)
+            st.success(f"已读取 {len(uploaded_reviews)} 条有效评论")
 
-    run_btn = st.button("🚀 开始实时脱水归因分析", type="primary", use_container_width=True)
+    run_btn = st.button("开始脱水归因与立项排序", type="primary", width="stretch")
 
-# ==================== 切换硬件胶囊时自动加载对应预热示例；点击按钮则实时调用流水线 ====================
+# ==================== 切换模板自动切换预置全量报告 ====================
 if st.session_state.get("active_cfg_path") != selected_cfg_path:
     st.session_state["active_cfg_path"] = selected_cfg_path
     for p in (precomputed_report_path, "data/processed/demo_sample_report.json"):
@@ -114,9 +183,9 @@ if st.session_state.get("active_cfg_path") != selected_cfg_path:
             break
 
 if run_btn:
-    if data_mode.startswith("模式 B"):
+    if data_mode.startswith("上传"):
         if not uploaded_reviews:
-            st.error("请先在左侧上传有效的 CSV 或 JSON 评论文件！")
+            st.error("请先上传有效的 CSV 或 JSON 评论文件。")
             st.stop()
         batch = uploaded_reviews
     else:
@@ -124,7 +193,7 @@ if run_btn:
             all_raw = json.load(f)
         batch = all_raw[:sample_size]
 
-    with st.spinner(f"正在通过「{model_label}」分析 {len(batch)} 条真实评论并逐字核验原文证据..."):
+    with st.spinner(f"正在处理 {len(batch)} 条评论并逐字核验原文证据..."):
         st.session_state["board_report"] = run_pipeline(
             reviews=batch,
             config_path=selected_cfg_path,
@@ -134,122 +203,278 @@ if run_btn:
 
 report = st.session_state.get("board_report")
 if not report:
-    st.info("请点击左侧「开始实时脱水归因分析」生成首份立项决策报告。")
+    st.info("请在左侧点击「开始脱水归因与立项排序」。")
     st.stop()
 
 ov = report["overview"]
 ga = report["guardrail_audit"]
 tm = report["telemetry"]
 rb = report.get("routing_breakdown", {})
+cb = report.get("country_breakdown", [])
+
+# ==================== 顶部标题与核心定位说明 ====================
+st.title("Global VoC-to-PRD Copilot")
+st.markdown(
+    f"**硬件出海海外原声归因与改款立项决策台** ｜ 当前分析：**{report['product_name']}** ｜ "
+    f"样本 **{ov['total_reviews']}** 条 · 覆盖 **{max(1, len(cb))}** 个市场"
+)
+st.caption("核心价值：不只是把评论分类——而是剔除情绪噪音与虚假引文后，用数学公式量化每个痛点拉低了多少颗星，直接算出「下周软件先修谁」与「明年硬件改款立项投哪里」。")
 
 if ga.get("parse_or_api_error_count", 0) > 0:
-    st.error(f"⚠️ 注意：本批次有 {ga['parse_or_api_error_count']} 条评论因网络或接口异常未能完成解析，详情见右侧审计标签页。")
+    st.error(f"本批次有 {ga['parse_or_api_error_count']} 条评论因接口超时未能解析，详见「可信度审计」页签。")
 
-# ==================== 顶部大盘：四大商业与算力埋点指标 ====================
-c1, c2, c3, c4 = st.columns(4)
-c1.metric(
-    "⭐ 剔除噪音后真实均分",
-    f"{ov['effective_avg_rating']} ★" if ov.get("effective_avg_rating") is not None else "无星级数据",
-    delta=f"{ov.get('rating_uplift_clean', 0.0):+.3f} ★（原始均分 {ov['raw_avg_rating']}★）",
-)
-c2.metric(
-    "⚡ 纯好评免检省流率",
-    f"{round(ov['skipped_pure_positive_5star'] / max(1, ov['total_reviews']) * 100, 1)}%",
-    f"免调 AI 跳过 {ov['skipped_pure_positive_5star']} 条 / 共 {ov['total_reviews']} 条",
-)
-c3.metric(
-    "🛡️ 防幻觉核验与噪音剔除",
-    f"拦截 {ga['blocked_hallucination_or_tag_count']} 处 AI 幻觉",
-    f"剔除 {ov['noise_excluded_count']} 条非研发噪音评价",
-    delta_color="off",
+# ==================== 第一层：4 个核心业务与成本 KPI ====================
+total_checked = max(1, ov["sent_to_llm"])
+verified_rate = 100.0 if ga["blocked_hallucination_or_tag_count"] == 0 else round(
+    max(0, total_checked - ga["blocked_hallucination_or_tag_count"]) / total_checked * 100, 1
 )
 fair_c = tm.get("commercial_fair_cost_cny", tm["total_cost_cny"])
+cost_per_1k = (fair_c / max(1, ov["total_reviews"])) * 1000
+
+c1, c2, c3, c4 = st.columns(4)
+c1.metric(
+    "剔除噪音后真实评分",
+    f"{ov['effective_avg_rating']} ★" if ov.get("effective_avg_rating") is not None else "无星级",
+    delta=f"{ov.get('rating_uplift_clean', 0.0):+.3f} ★（原始 {ov['raw_avg_rating']}★）",
+)
+c2.metric(
+    "纯好评免检省流率",
+    f"{round(ov['skipped_pure_positive_5star'] / max(1, ov['total_reviews']) * 100, 1)}%",
+    f"跳过 {ov['skipped_pure_positive_5star']} / 共 {ov['total_reviews']} 条",
+)
+c3.metric(
+    "原文核验通过率",
+    f"{verified_rate:.1f}%",
+    f"拦截 {ga['blocked_hallucination_or_tag_count']} 处幻觉 · 剔除 {ov['noise_excluded_count']} 条噪音",
+    delta_color="off",
+)
 c4.metric(
-    "💰 本次算力账单与响应",
-    f"实付 ¥{tm['total_cost_cny']:.4f}（公允价 ¥{fair_c:.4f}）",
-    f"总耗时 {tm['wall_clock_sec']}s ｜ 首字响应 {tm['avg_ttft_sec']}s",
+    "算力成本与响应速度",
+    f"¥{tm['total_cost_cny']:.2f}（{cost_per_1k:.2f}元/千条）",
+    f"公允价 ¥{fair_c:.2f} ｜ 首字 {tm['avg_ttft_sec']}s",
     delta_color="off",
 )
 
-if rb and (rb.get("tier1_light_resolved", 0) or rb.get("tier2_main_direct", 0)):
-    st.caption(
-        f"📊 **三级分诊路由流向**：0级免检跳过 `{rb.get('tier0_skipped_free', 0)}` 条 ｜ "
-        f"1级轻量模型直接结案 `{rb.get('tier1_light_resolved', 0)}` 条 ｜ "
-        f"1级疑难转专家重审 `{rb.get('tier1_escalated_to_tier2', 0)}` 条 ｜ "
-        f"2级旗舰专家直审 `{rb.get('tier2_main_direct', 0)}` 条"
-    )
-
-cb = report.get("country_breakdown", [])
-if len(cb) > 1:
-    parts = [f"**{c['country']}** `{c['total']}`条 (均分 `{c['avg_rating']}★` · 中差评 `{c['low_star_1_to_3']}`)" for c in cb]
-    st.caption("🌍 **全球多国站点覆盖**：" + " ｜ ".join(parts))
+# ==================== 整合双轨数据为统一立项视图 ====================
+all_ranked = []
+for item in report.get("track_a_agile_hotfix", []):
+    all_ranked.append({
+        **item,
+        "priority": _clean_tier_label(item.get("priority_tier", "")),
+        "action_type": "近期热修（软件/AI/运营）",
+        "drag_abs": round(abs(item["star_drag"]), 4),
+    })
+for item in report.get("track_b_hardware_prd", []):
+    all_ranked.append({
+        **item,
+        "priority": _clean_tier_label(item.get("priority_tier", "")),
+        "action_type": "硬件改款（结构/电源/声学）",
+        "drag_abs": round(abs(item["star_drag"]), 4),
+    })
+all_ranked.sort(key=lambda x: (-x["drag_abs"], -x["mention_count"]))
 
 st.divider()
 
+# ==================== 第二层：一图看懂结论（痛点拖拽排行图 + 市场/部门对比图） ====================
+if all_ranked:
+    col_chart_l, col_chart_r = st.columns([1.45, 1.0], gap="large")
 
-def render_track_items(items, empty_msg):
-    if not items:
-        st.info(empty_msg)
-        return
-    for rank, item in enumerate(items, 1):
-        tier = item.get("priority_tier", "🟠 P1 重点排期")
-        drag_val = item["star_drag"]
-        drag_str = f"{drag_val:.4f} ★" if drag_val < 0 else "0.00 ★ (高星建议)"
-        header = (
-            f"TOP {rank} ｜ {tier} ｜ 【{item['department']}】 {item['name_zh']} (`{item['tag_code']}`) "
-            f"—— 拖累总分：{drag_str} ｜ 提及人数：{item['mention_count']} 人（占有效评价 {item['mention_share_pct']}%）"
+    with col_chart_l:
+        st.subheader("痛点星级拖拽 Top 10（先修谁收益最大？）")
+        st.caption("柱长代表该痛点独立将产品总分拉低的星数（越长越紧急）；蓝色为软件/AI/运营近期热修，琥珀色为下一代硬件改款。")
+        top10_df = pd.DataFrame([
+            {
+                "痛点": x["name_zh"],
+                "拉低星数": x["drag_abs"],
+                "提及人数": x["mention_count"],
+                "占比(%)": x["mention_share_pct"],
+                "处置路径": x["action_type"],
+                "责任部门": x["department"],
+                "优先级": x["priority"],
+            }
+            for x in all_ranked[:10]
+        ])
+        bar_chart = (
+            alt.Chart(top10_df)
+            .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+            .encode(
+                x=alt.X("拉低星数:Q", title="对产品总分的负向拖拽（颗星 ★）"),
+                y=alt.Y("痛点:N", sort="-x", title=None, axis=alt.Axis(labelLimit=240)),
+                color=alt.Color(
+                    "处置路径:N",
+                    scale=alt.Scale(
+                        domain=["近期热修（软件/AI/运营）", "硬件改款（结构/电源/声学）"],
+                        range=["#2563eb", "#d97706"],
+                    ),
+                    legend=alt.Legend(orient="bottom", title=None),
+                ),
+                tooltip=["优先级", "痛点", "责任部门", "拉低星数", "提及人数", "占比(%)"],
+            )
+            .properties(height=340)
         )
-        with st.expander(header, expanded=(rank <= 2)):
-            for ev in item["evidences"]:
-                star_str = f"★{ev['rating']}" if ev["rating"] is not None else "无星级"
-                c_tag = ev.get("country") or ""
-                prefix = f"`{c_tag}` · " if c_tag and c_tag != "N/A" else ""
-                st.markdown(
-                    f"- **`{ev['review_id']}`**（{prefix}{star_str} · {ev['date']}）— **{ev['summary_zh']}**  \n"
-                    f"  > *\"{ev['evidence_quote']}\"*"
+        st.altair_chart(bar_chart, use_container_width=True)
+
+    with col_chart_r:
+        if len(cb) > 1:
+            st.subheader("各国市场口碑对比")
+            st.caption("按真实均分从低到高排序，快速定位急需本地化攻坚的海外市场。")
+            c_df = pd.DataFrame([
+                {
+                    "国家": c["country"],
+                    "平均星级": c["avg_rating"] or 0.0,
+                    "样本量": c["total"],
+                    "中差评数": c["low_star_1_to_3"],
+                    "差评占比(%)": round(c["low_star_1_to_3"] / max(1, c["total"]) * 100, 1),
+                }
+                for c in cb
+            ])
+            c_chart = (
+                alt.Chart(c_df)
+                .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+                .encode(
+                    x=alt.X("平均星级:Q", scale=alt.Scale(domain=[0, 5]), title="市场平均评分（满分 5★）"),
+                    y=alt.Y("国家:N", sort="x", title=None),
+                    color=alt.condition(
+                        alt.datum["平均星级"] < 3.8,
+                        alt.value("#dc2626"),
+                        alt.value("#0f766e"),
+                    ),
+                    tooltip=["国家", "平均星级", "样本量", "中差评数", "差评占比(%)"],
                 )
+                .properties(height=340)
+            )
+            st.altair_chart(c_chart, use_container_width=True)
+        else:
+            st.subheader("各研发部门扣星责任分布")
+            st.caption("汇总各研发与运营团队对总分拉低的责任占比。")
+            dept_map = {}
+            for x in all_ranked:
+                dept_map[x["department"]] = round(dept_map.get(x["department"], 0.0) + x["drag_abs"], 4)
+            d_df = pd.DataFrame([{"责任部门": k, "累计拉低星数": v} for k, v in dept_map.items()])
+            d_chart = (
+                alt.Chart(d_df)
+                .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4, color="#2563eb")
+                .encode(
+                    x=alt.X("累计拉低星数:Q", title="累计拉低星数（★）"),
+                    y=alt.Y("责任部门:N", sort="-x", title=None),
+                    tooltip=["责任部门", "累计拉低星数"],
+                )
+                .properties(height=340)
+            )
+            st.altair_chart(d_chart, use_container_width=True)
 
-
-tab_a, tab_b, tab_audit = st.tabs([
-    f"⚡ 轨道 A：近期发版与运营止血池（{len(report['track_a_agile_hotfix'])} 项 · 无需开模）",
-    f"🛠️ 轨道 B：下一代硬件改款立项池（{len(report['track_b_hardware_prd'])} 项 · 硬件 PRD）",
-    "🔍 防幻觉审计与已剔除噪音明细",
+# ==================== 第三层：立项决策表 + 原声核验 + PRD 简报 ====================
+tab_matrix, tab_prd, tab_audit = st.tabs([
+    "立项优先级清单与原声核验",
+    "一键生成 PRD 立项简报",
+    "可信度审计与路由明细",
 ])
 
-with tab_a:
-    st.caption("可通过 App 双周发版、固件 OTA 升级、大模型参数调优或计费售后整改快速解决，短期即可拉升商店评分。")
-    render_track_items(report["track_a_agile_hotfix"], "当前批次未检出软件、固件或商业运营类痛点。")
+with tab_matrix:
+    filter_choice = st.radio(
+        "按修复路径筛选",
+        ["全部痛点", "近期热修（软件/AI/运营，无需开模）", "硬件改款（需结构/模具/声学立项）"],
+        horizontal=True,
+    )
+    if filter_choice.startswith("近期"):
+        filtered = [x for x in all_ranked if x["action_type"].startswith("近期")]
+    elif filter_choice.startswith("硬件"):
+        filtered = [x for x in all_ranked if x["action_type"].startswith("硬件")]
+    else:
+        filtered = all_ranked
 
-with tab_b:
-    st.caption("涉及机身物理结构、电池容量或传感器声学边界，软件升级无法根治，建议纳入下一代硬件改款 PRD 立项评估。")
-    render_track_items(report["track_b_hardware_prd"], "当前批次未检出需重新开模的物理硬件痛点。")
+    if not filtered:
+        st.info("当前筛选条件下暂无痛点数据。")
+    else:
+        table_df = pd.DataFrame([
+            {
+                "优先级": x["priority"],
+                "处置路径": x["action_type"],
+                "责任部门": x["department"],
+                "归因痛点": x["name_zh"],
+                "拖累总分(★)": x["star_drag"],
+                "提及人数": x["mention_count"],
+                "有效占比(%)": x["mention_share_pct"],
+            }
+            for x in filtered
+        ])
+        st.dataframe(table_df, width="stretch", hide_index=True)
+
+        st.markdown("#### 原文证据抽检（100% 经过文字骨架核验）")
+        options_map = {
+            f"[{x['priority']}] {x['name_zh']}（{x['mention_count']} 人 · {x['star_drag']:.4f}★）": x
+            for x in filtered
+        }
+        chosen_label = st.selectbox("选择任意痛点，查看底层真实买家原话", list(options_map.keys()))
+        chosen_item = options_map[chosen_label]
+
+        ev_list = chosen_item["evidences"]
+        max_show = st.slider("展示原声条数", 3, min(30, max(3, len(ev_list))), min(8, len(ev_list))) if len(ev_list) > 3 else len(ev_list)
+        for ev in ev_list[:max_show]:
+            star_str = f"{ev['rating']}★" if ev["rating"] is not None else "无星级"
+            c_tag = ev.get("country") or ""
+            loc = f"{c_tag} · " if c_tag and c_tag != "N/A" else ""
+            st.markdown(
+                f"- **`{ev['review_id']}`**（{loc}{star_str} · {ev['date']}）**{ev['summary_zh']}**  \n"
+                f"  > *\"{ev['evidence_quote']}\"*"
+            )
+
+with tab_prd:
+    st.caption("以下简报完全基于上方确定性归因与星级拖拽统计生成，可直接复制粘入飞书/Notion 立项文档。")
+    prd_md = _build_prd_brief_markdown(report, all_ranked)
+    st.markdown(prd_md)
+    dl1, dl2 = st.columns(2)
+    dl1.download_button(
+        "下载立项简报 (.md)",
+        data=prd_md,
+        file_name="voc_prd_brief.md",
+        mime="text/markdown",
+        width="stretch",
+    )
+    dl2.download_button(
+        "下载完整结构化数据 (.json)",
+        data=json.dumps(report, indent=2, ensure_ascii=False),
+        file_name="voc_prd_decision_report.json",
+        mime="application/json",
+        width="stretch",
+    )
 
 with tab_audit:
+    if rb:
+        st.markdown("**三级模型分诊流向**")
+        r1, r2, r3, r4 = st.columns(4)
+        r1.metric("0级 纯好评跳过", f"{rb.get('tier0_skipped_free', 0)} 条")
+        r2.metric("1级 轻量模型结案", f"{rb.get('tier1_light_resolved', 0)} 条")
+        r3.metric("1级 疑难转专家", f"{rb.get('tier1_escalated_to_tier2', 0)} 条")
+        r4.metric("2级 旗舰直审", f"{rb.get('tier2_main_direct', 0)} 条")
+
     col_l, col_r = st.columns(2)
     with col_l:
-        st.subheader("🗑️ 已剔除的非研发噪音评价（不计入分母）")
-        st.json(ga["noise_excluded_details"])
+        st.markdown("**已剔除的非研发噪音评价（不计入分母）**")
+        noise_rows = [
+            {
+                "ID": n["review_id"],
+                "星级": n.get("rating"),
+                "噪音类型": n["issues"][0]["tag_code"] if n.get("issues") else "",
+                "原文": n["issues"][0]["evidence_quote"][:100] if n.get("issues") else "",
+            }
+            for n in ga.get("noise_excluded_details", [])
+        ]
+        st.dataframe(pd.DataFrame(noise_rows), width="stretch", hide_index=True) if noise_rows else st.info("无噪音评价。")
+
     with col_r:
-        st.subheader("🚨 被护栏拦截的 AI 编造引文 / 越界标签")
-        st.json(ga["blocked_details"])
+        st.markdown("**被护栏拦截的 AI 编造引文 / 越界标签**")
+        st.json(ga["blocked_details"]) if ga["blocked_details"] else st.success("本批次未出现 AI 编造或越界标签（拦截数为 0）。")
 
-st.download_button(
-    "📥 导出当前立项决策报告 (JSON)",
-    data=json.dumps(report, indent=2, ensure_ascii=False),
-    file_name="voc_prd_decision_report.json",
-    mime="application/json",
-)
-
-# ==================== 底部：真实外部试用者反馈埋点 ====================
+# ==================== 底部：体验反馈收集 ====================
 st.divider()
-with st.expander("💬 外部体验官 10 秒反馈打卡（帮助产品持续迭代）"):
+with st.expander("外部体验官反馈收集（10 秒打卡）"):
     with st.form("user_feedback_form", clear_on_submit=True):
         fc1, fc2 = st.columns(2)
         role = fc1.selectbox("您的角色背景", ["硬件/AI 产品经理", "跨境电商/商业化运营", "研发工程师", "招聘面试官/投资人", "其他"])
-        score = fc2.slider("本决策台对定位真实改款优先级的帮助度 (1~5分)", 1, 5, 5)
-        comment = st.text_input("您觉得最亮眼的地方或最想补充改进的一点：")
-        submitted = st.form_submit_button("提交试用反馈")
-        if submitted:
+        score = fc2.slider("该决策台对改款立项的帮助度 (1~5分)", 1, 5, 5)
+        comment = st.text_input("最直观的感受或最需要改进的一点：")
+        if st.form_submit_button("提交反馈"):
             fb_record = {
                 "timestamp": datetime.now().isoformat(timespec="seconds"),
                 "role": role,
@@ -259,4 +484,4 @@ with st.expander("💬 外部体验官 10 秒反馈打卡（帮助产品持续�
             os.makedirs("data/processed", exist_ok=True)
             with open("data/processed/user_feedback_log.jsonl", "a", encoding="utf-8") as f:
                 f.write(json.dumps(fb_record, ensure_ascii=False) + "\n")
-            st.success("感谢您的真实反馈！已成功记入产品试用漏斗日志。")
+            st.success("感谢您的真实反馈，已记录。")
