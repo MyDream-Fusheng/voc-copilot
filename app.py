@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 
 from src.guardrails import load_taxonomy
-from src.pipeline import run_pipeline
+from src.pipeline import generate_taxonomy_from_reviews, run_pipeline
 
 st.set_page_config(page_title="Global VoC-to-PRD Copilot", layout="wide")
 
@@ -159,15 +159,27 @@ def _build_prd_brief_markdown(report, all_items):
     return "\n".join(lines)
 
 
-# ==================== 左侧栏：极简参数配置 ====================
+# ==================== 左侧栏：先选数据源，再选或自动生成标签模板 ====================
 MODEL_OPTIONS = {
     "智能级联路由（轻量初诊 + 疑难转专家）": "cascade_router",
     "DeepSeek-V3（全量旗舰精审）": "deepseek-ai/DeepSeek-V3",
     "Qwen2.5-7B-Instruct（轻量高速）": "Qwen/Qwen2.5-7B-Instruct",
 }
 
+TRACK_DISPLAY_MAP = {
+    "Track_A_Agile_Hotfix": "近期热修（软件/AI/固件/运营）",
+    "Track_B_Hardware_PRD": "硬件改款（结构/电源/声学）",
+    "Excluded_Noise": "非研发噪音（剔除）",
+}
+TRACK_CODE_MAP = {v: k for k, v in TRACK_DISPLAY_MAP.items()}
+
 with st.sidebar:
     st.subheader("工作台配置")
+
+    data_mode = st.radio(
+        "1. 选择评论数据源",
+        ["内置多国真评价示例库", "上传自有评论表 (CSV / JSON)"],
+    )
 
     config_files = sorted(
         glob.glob("configs/taxonomy_*.json"),
@@ -178,40 +190,39 @@ with st.sidebar:
         cfg_data, _ = load_taxonomy(path)
         cfg_labels[cfg_data["product_name"]] = path
 
-    selected_product_label = st.selectbox("1. 目标硬件品类模板", list(cfg_labels.keys()), index=0)
-    selected_cfg_path = cfg_labels[selected_product_label]
-    tax_cfg, _ = load_taxonomy(selected_cfg_path)
-
-    with st.expander(f"查看当前模板的 {len(tax_cfg['tags'])} 个标准标签"):
-        for t in tax_cfg["tags"]:
-            st.markdown(f"- `{t['tag_code']}`：{t['name_zh']}")
-
-    data_mode = st.radio(
-        "2. 评论数据源",
-        ["内置对应产品多国真评价库", "上传自有评论表 (CSV / JSON)"],
-    )
-
-    model_label = st.selectbox("3. 模型调度策略", list(MODEL_OPTIONS.keys()), index=0)
-    model_choice = MODEL_OPTIONS[model_label]
-
     PRODUCT_DATASETS = {
         "configs/taxonomy_plaud.json": ("data/raw/reviews_raw.json", "data/processed/full_global_plaud_report.json"),
         "configs/taxonomy_insta360.json": ("data/raw/insta360_reviews.json", "data/processed/insta360_pilot_100_report.json"),
         "configs/taxonomy_smart_camera.json": ("data/raw/amazon_mi_camera_150_sample.csv", None),
     }
-    raw_dataset_path, precomputed_report_path = PRODUCT_DATASETS.get(
-        selected_cfg_path,
-        ("data/raw/reviews_raw.json", "data/processed/full_global_plaud_report.json"),
-    )
 
     uploaded_reviews = None
     sample_size = 30
     upload_limit = 100
+    selected_cfg_path = list(cfg_labels.values())[0]
+    template_mode = "使用已有预设模板"
+    custom_product_hint = "未命名出海硬件"
+    draft_btn = False
+
     if data_mode.startswith("内置"):
+        selected_product_label = st.selectbox("2. 选择内置示例产品", list(cfg_labels.keys()), index=0)
+        selected_cfg_path = cfg_labels[selected_product_label]
+        raw_dataset_path, precomputed_report_path = PRODUCT_DATASETS.get(
+            selected_cfg_path,
+            ("data/raw/reviews_raw.json", "data/processed/full_global_plaud_report.json"),
+        )
         sample_size = st.slider("实时重跑抽样条数", min_value=10, max_value=300, value=30, step=10)
+        tax_cfg, _ = load_taxonomy(selected_cfg_path)
+        with st.expander(f"查看当前模板的 {len(tax_cfg['tags'])} 个标准标签"):
+            for t in tax_cfg["tags"]:
+                st.markdown(f"- `{t['tag_code']}`：{t['name_zh']}")
     else:
         up_file = st.file_uploader("上传含 text/Reviews 与 Rating 的 CSV 或 JSON", type=["csv", "json"])
         if up_file is not None:
+            if st.session_state.get("last_upload_name") != up_file.name:
+                st.session_state["last_upload_name"] = up_file.name
+                st.session_state.pop("custom_taxonomy", None)
+                st.session_state.pop("custom_draft_meta", None)
             uploaded_reviews = _parse_uploaded_reviews(up_file)
             st.success(f"已读取 {len(uploaded_reviews)} 条有效评论")
             if len(uploaded_reviews) > 150:
@@ -223,14 +234,101 @@ with st.sidebar:
                     step=20,
                 )
 
+        template_mode = st.radio(
+            "2. 归因标签模板来源",
+            ["自动从上传评论冷启动生成（推荐新品）", "套用已有预设模板"],
+        )
+        if template_mode.startswith("自动"):
+            custom_product_hint = st.text_input("产品名称（可选）", value="自定义出海硬件")
+            draft_btn = st.button("AI 抽样提炼标签草案（约 5 秒）", width="stretch")
+        else:
+            selected_product_label = st.selectbox("选择预设模板", list(cfg_labels.keys()), index=0)
+            selected_cfg_path = cfg_labels[selected_product_label]
+            tax_cfg, _ = load_taxonomy(selected_cfg_path)
+            with st.expander(f"查看当前模板的 {len(tax_cfg['tags'])} 个标准标签"):
+                for t in tax_cfg["tags"]:
+                    st.markdown(f"- `{t['tag_code']}`：{t['name_zh']}")
+
+    model_label = st.selectbox("3. 模型调度策略", list(MODEL_OPTIONS.keys()), index=0)
+    model_choice = MODEL_OPTIONS[model_label]
+
     run_btn = st.button("开始脱水归因与立项排序", type="primary", width="stretch")
 
-# ==================== 切换模板自动切换预置全量报告 ====================
-if st.session_state.get("active_cfg_path") != selected_cfg_path:
+# ==================== 处理内置切换、冷启动草案生成与主流程运行 ====================
+if data_mode.startswith("内置") and st.session_state.get("active_cfg_path") != selected_cfg_path:
     st.session_state["active_cfg_path"] = selected_cfg_path
     if precomputed_report_path and os.path.exists(precomputed_report_path):
         with open(precomputed_report_path, "r", encoding="utf-8") as f:
             st.session_state["board_report"] = json.load(f)
+
+if draft_btn:
+    if not uploaded_reviews:
+        st.sidebar.error("请先上传有效的 CSV 或 JSON 评论文件，再提炼标签草案。")
+    else:
+        with st.spinner("正在抽样 25 条差评自动提炼专属硬件痛点标签树..."):
+            drafted_tax, draft_meta = generate_taxonomy_from_reviews(
+                uploaded_reviews, product_name=custom_product_hint
+            )
+            st.session_state["custom_taxonomy"] = drafted_tax
+            st.session_state["custom_draft_meta"] = draft_meta
+
+# 若处于「上传 + 自动冷启动」且已生成草案，则在主工作区展示可编辑的人机协同校准台
+active_custom_taxonomy = None
+if data_mode.startswith("上传") and template_mode.startswith("自动") and "custom_taxonomy" in st.session_state:
+    ct = st.session_state["custom_taxonomy"]
+    dm = st.session_state.get("custom_draft_meta", {})
+    with st.expander(
+        f"人机协同标签校准台：{ct['product_name']}（共 {len(ct['tags'])} 个标签 · 提炼成本 ¥{dm.get('cost_cny', 0):.4f}，可直接增删改后运行）",
+        expanded=True,
+    ):
+        edit_df = pd.DataFrame([
+            {
+                "标签码": t["tag_code"],
+                "中文痛点名称": t["name_zh"],
+                "责任部门": t["department"],
+                "处置路径": TRACK_DISPLAY_MAP.get(t["track"], "近期热修（软件/AI/固件/运营）"),
+                "判定边界定义": t["definition"],
+            }
+            for t in ct["tags"]
+        ])
+        edited_df = st.data_editor(
+            edit_df,
+            num_rows="dynamic",
+            width="stretch",
+            hide_index=True,
+            column_config={
+                "处置路径": st.column_config.SelectboxColumn(
+                    "处置路径",
+                    options=list(TRACK_DISPLAY_MAP.values()),
+                    required=True,
+                ),
+            },
+        )
+        rebuilt_tags = []
+        for _, row in edited_df.iterrows():
+            code = str(row.get("标签码") or "").strip().upper()
+            if not code:
+                continue
+            track_code = TRACK_CODE_MAP.get(str(row.get("处置路径") or ""), "Track_A_Agile_Hotfix")
+            rebuilt_tags.append({
+                "tag_code": code,
+                "name_zh": str(row.get("中文痛点名称") or code).strip(),
+                "department": str(row.get("责任部门") or "待定组").strip(),
+                "track": track_code,
+                "is_noise": (track_code == "Excluded_Noise"),
+                "definition": str(row.get("判定边界定义") or "").strip(),
+            })
+        active_custom_taxonomy = {
+            "profile_id": ct.get("profile_id", "custom_generated_v1.0"),
+            "product_name": ct["product_name"],
+            "tags": rebuilt_tags,
+        }
+        st.download_button(
+            "下载此专属模板配置 (.json) 供日后复用",
+            data=json.dumps(active_custom_taxonomy, indent=2, ensure_ascii=False),
+            file_name="taxonomy_custom.json",
+            mime="application/json",
+        )
 
 if run_btn:
     if data_mode.startswith("上传"):
@@ -238,6 +336,30 @@ if run_btn:
             st.error("请先上传有效的 CSV 或 JSON 评论文件。")
             st.stop()
         batch = uploaded_reviews[:upload_limit] if len(uploaded_reviews) > 150 else uploaded_reviews
+        if template_mode.startswith("自动"):
+            if active_custom_taxonomy is None:
+                with st.spinner("首次上传新品数据，正在抽样自动生成专属标签模板（约 5 秒）..."):
+                    drafted_tax, draft_meta = generate_taxonomy_from_reviews(
+                        batch, product_name=custom_product_hint
+                    )
+                    st.session_state["custom_taxonomy"] = drafted_tax
+                    st.session_state["custom_draft_meta"] = draft_meta
+                    active_custom_taxonomy = drafted_tax
+            with st.spinner(f"正在按「{active_custom_taxonomy['product_name']}」模板处理 {len(batch)} 条评论..."):
+                st.session_state["board_report"] = run_pipeline(
+                    reviews=batch,
+                    taxonomy_config=active_custom_taxonomy,
+                    model=model_choice,
+                    output_path="data/processed/latest_ui_report.json",
+                )
+        else:
+            with st.spinner(f"正在按预设模板处理 {len(batch)} 条评论..."):
+                st.session_state["board_report"] = run_pipeline(
+                    reviews=batch,
+                    config_path=selected_cfg_path,
+                    model=model_choice,
+                    output_path="data/processed/latest_ui_report.json",
+                )
     else:
         if raw_dataset_path.endswith(".csv"):
             with open(raw_dataset_path, "rb") as bf:
@@ -246,14 +368,13 @@ if run_btn:
             with open(raw_dataset_path, "r", encoding="utf-8") as f:
                 all_raw = json.load(f)
             batch = all_raw[:sample_size]
-
-    with st.spinner(f"正在处理 {len(batch)} 条评论并逐字核验原文证据..."):
-        st.session_state["board_report"] = run_pipeline(
-            reviews=batch,
-            config_path=selected_cfg_path,
-            model=model_choice,
-            output_path="data/processed/latest_ui_report.json",
-        )
+        with st.spinner(f"正在处理 {len(batch)} 条评论并逐字核验原文证据..."):
+            st.session_state["board_report"] = run_pipeline(
+                reviews=batch,
+                config_path=selected_cfg_path,
+                model=model_choice,
+                output_path="data/processed/latest_ui_report.json",
+            )
 
 report = st.session_state.get("board_report")
 if not report:

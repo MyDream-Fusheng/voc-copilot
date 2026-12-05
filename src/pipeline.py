@@ -353,6 +353,108 @@ def compute_decision_board(raw_reviews, audit_map, taxonomy_config, telemetries,
     }
 
 
+def generate_taxonomy_from_reviews(reviews, product_name="自定义出海硬件产品", sample_count=25, model=None):
+    """
+    冷启动反向标签生成器：
+    从任意未见过的硬件评论池中抽取最多 25 条高信息量中差评，调用旗舰模型一次性提炼 7~10 个业务痛点草案，
+    再由确定性代码强制补齐噪音隔离桶与新物种雷达槽，供人类 PM 在前端校准后使用（Human-in-the-Loop）。
+    """
+    load_local_env()
+    main_model = model or os.environ.get("LLM_MODEL_MAIN", "deepseek-ai/DeepSeek-V3")
+
+    # 优先抽取 1~3 星有具体描述的评论，不足则用 4 星或其余有内容评论补齐
+    low = [r for r in reviews if r.get("rating") is not None and r["rating"] <= 3 and len(r.get("text", "")) > 25]
+    mid = [r for r in reviews if r.get("rating") == 4 and len(r.get("text", "")) > 25]
+    others = [r for r in reviews if r not in low and r not in mid and len(r.get("text", "")) > 20]
+    sampled = (low + mid + others)[:sample_count]
+
+    sample_lines = [
+        f"[{r['review_id']} | {r.get('rating', '?')}★] {r.get('text', '').replace(chr(10), ' ')[:360]}"
+        for r in sampled
+    ]
+
+    sys_prompt = (
+        "你是资深硬件出海产品总监。请阅读用户提供的首批真实海外产品评价样本，为该产品提炼一套可直接用于研发改款立项的痛点标签树。\n"
+        "严格输出 JSON 对象，格式如下：\n"
+        '{\n'
+        '  "product_name": "产品中文名称",\n'
+        '  "tags": [\n'
+        '    {\n'
+        '      "tag_code": "大写英文下划线码（必须以 HW_ / FW_ / AI_ / APP_ / BIZ_ 之一开头）",\n'
+        '      "name_zh": "14字以内通俗中文痛点名称",\n'
+        '      "department": "负责部门名称（如 硬件结构组 / 固件连接组 / 客户端组 / 商业售后组）",\n'
+        '      "track": "仅限 Track_A_Agile_Hotfix 或 Track_B_Hardware_PRD",\n'
+        '      "definition": "明确判定边界：什么具体情况归入此标签"\n'
+        '    }\n'
+        '  ]\n'
+        '}\n\n'
+        "【提炼铁律】\n"
+        "1. 数量控制在 7~10 个核心痛点，遵循 MECE 原则（不重叠、无明显遗漏）；\n"
+        "2. 仅涉及物理结构、电池供电、散热、光学/声学等需改模开机的归为 Track_B_Hardware_PRD（HW_ 开头）；\n"
+        "3. 涉及固件/Wi-Fi/蓝牙 OTA、App 交互、AI 算法、云订阅定价、客服售后的归为 Track_A_Agile_Hotfix；\n"
+        "4. 不要生成噪音桶（NOISE_*）或兜底槽（OTHER_*），系统代码会自动补齐。"
+    )
+    user_prompt = f"目标产品参考名：{product_name}\n\n以下为抽样真实评价：\n" + "\n".join(sample_lines)
+    raw_out, meta = call_llm_json(sys_prompt, user_prompt, model=main_model, temperature=0.0)
+
+    cleaned_tags = []
+    seen_codes = set()
+    for t in raw_out.get("tags", []):
+        if not isinstance(t, dict):
+            continue
+        code = re.sub(r"[^A-Z0-9_]", "_", str(t.get("tag_code") or "").strip().upper()).strip("_")
+        if not code or code.startswith(("NOISE_", "OTHER_")) or code in seen_codes:
+            continue
+        seen_codes.add(code)
+        track = t.get("track")
+        if track not in ("Track_A_Agile_Hotfix", "Track_B_Hardware_PRD"):
+            track = "Track_B_Hardware_PRD" if code.startswith("HW_") else "Track_A_Agile_Hotfix"
+        cleaned_tags.append({
+            "tag_code": code,
+            "name_zh": str(t.get("name_zh") or code).strip(),
+            "department": str(t.get("department") or "待定责任组").strip(),
+            "track": track,
+            "is_noise": False,
+            "definition": str(t.get("definition") or "").strip(),
+        })
+
+    # 确定性补齐三大系统护栏兜底槽，防止新冷启动模板漏掉脱水或开放世界能力
+    system_safety_tags = [
+        {
+            "tag_code": "NOISE_Pure_Emotion",
+            "name_zh": "无具体事实的纯情绪宣泄",
+            "department": "非研发噪音（已剔除）",
+            "track": "Excluded_Noise",
+            "is_noise": True,
+            "definition": "仅有辱骂、感叹或极笼统抱怨词，不含任何可定位到具体软硬件或服务模块的事实",
+        },
+        {
+            "tag_code": "NOISE_Non_Product_Issue",
+            "name_zh": "快递物流与非产品本体吐槽",
+            "department": "非研发噪音（已剔除）",
+            "track": "Excluded_Noise",
+            "is_noise": True,
+            "definition": "单纯抱怨快递物流发货慢、外包装破损或未购机路人误评等非产品研发问题",
+        },
+        {
+            "tag_code": "OTHER_Emerging_Issue",
+            "name_zh": "新发未归类具体痛点（开放雷达槽）",
+            "department": "待产品经理复核定类",
+            "track": "Track_A_Agile_Hotfix",
+            "is_noise": False,
+            "definition": "开放世界兜底槽：确属具体的产品软硬件或服务缺陷，但明显无法归入上方任何已知标签",
+        },
+    ]
+    cleaned_tags.extend(system_safety_tags)
+
+    taxonomy = {
+        "profile_id": "custom_generated_v1.0",
+        "product_name": str(raw_out.get("product_name") or product_name).strip(),
+        "tags": cleaned_tags,
+    }
+    return taxonomy, meta
+
+
 def run_pipeline(
     reviews,
     config_path="configs/taxonomy_plaud.json",
@@ -360,10 +462,14 @@ def run_pipeline(
     max_workers=8,
     output_path=None,
     cache_path=None,
+    taxonomy_config=None,
 ):
-    """四工位串联总入口：纯好评免检 -> 断点续跑校验 -> 智能级联分诊拆标 -> 护栏核验 -> 精算看板"""
+    """四工位串联总入口：支持读取文件配置或直接接收前端动态编辑后的内存标签卡"""
     load_local_env()
-    taxonomy_config, valid_tag_map = load_taxonomy(config_path)
+    if taxonomy_config is not None:
+        valid_tag_map = {item["tag_code"]: item for item in taxonomy_config["tags"]}
+    else:
+        taxonomy_config, valid_tag_map = load_taxonomy(config_path)
     sys_prompt = build_system_prompt(taxonomy_config)
     mode_label = model or os.environ.get("LLM_MODEL_MAIN", "deepseek-ai/DeepSeek-V3")
 
